@@ -276,6 +276,10 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   user-select: none;
 }
 
+/* Fixed footer: pinned to the bottom, the page scrolls up over it (set by FooterReveal) */
+html.footer-fixed main { position: relative; z-index: 1; background: var(--paper); }
+html.footer-fixed footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; }
+
 /* ============ STEP FORM ============ */
 .step-input {
   width: 100%;

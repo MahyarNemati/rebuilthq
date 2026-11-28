@@ -6,6 +6,7 @@ import PresenceVisual from "@/components/PresenceVisual";
 import SiteAudit from "@/components/SiteAudit";
 import ConsultForm from "@/components/ConsultForm";
 import ScrollFX from "@/components/ScrollFX";
+import FooterReveal from "@/components/FooterReveal";
 import Faq from "@/components/Faq";
 import { Logo } from "@/components/Logo";
 import { MobileCTA, MobileMenu } from "@/components/MobileNav";
@@ -305,6 +306,7 @@ export default function Home() {
       </footer>
 
       <MobileCTA />
+      <FooterReveal />
       <ScrollFX />
     </>
   );
