@@ -129,7 +129,7 @@ export default function ConsultForm() {
   const progress = ((stepIdx + 1) / STEPS.length) * 100;
 
   return (
-    <div ref={rootRef} className="bg-white px-6 py-9 sm:px-12 sm:py-12 min-h-[470px] flex flex-col" style={{ borderRadius: 3 }}>
+    <div ref={rootRef} className="bg-white px-6 py-9 sm:px-12 sm:py-12 min-h-[400px] sm:min-h-[470px] flex flex-col" style={{ borderRadius: 3 }}>
       {/* progress */}
       <div className="flex items-center justify-between mb-3 text-[15px] text-[var(--muted)]">
         <span>Step {stepIdx + 1} of {STEPS.length}</span>

@@ -7,6 +7,8 @@ import SiteAudit from "@/components/SiteAudit";
 import ConsultForm from "@/components/ConsultForm";
 import ScrollFX from "@/components/ScrollFX";
 import Faq from "@/components/Faq";
+import { Logo } from "@/components/Logo";
+import { MobileCTA, MobileMenu } from "@/components/MobileNav";
 import { FAQS, LANGUAGES, PRACTICE_AREAS, SITE } from "@/lib/site";
 
 // House style: no dashes or hyphens in visible copy.
@@ -51,18 +53,9 @@ const PROCESS = [
   { n: "V", title: "Ongoing care", body: "Hosting, security and updates, handled for you month after month." },
 ];
 
-function Wordmark({ light = false }: { light?: boolean }) {
-  return (
-    <span className="flex items-baseline gap-1.5 sm:gap-2 whitespace-nowrap">
-      <span className={`text-[24px] sm:text-[28px] leading-none tracking-[-0.02em] ${light ? "text-white" : "text-[var(--ink)]"}`} style={{ fontFamily: "var(--font-display)" }}>Rebuilth</span>
-      <span className={`kicker !text-[14px] sm:!text-[16px] ${light ? "text-[var(--brass-light)]" : "text-[var(--brass)]"}`}>for Lawyers</span>
-    </span>
-  );
-}
-
 function Icon({ name }: { name: string }) {
   return (
-    <svg data-draw width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg data-draw className="flex-shrink-0 mt-1" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {ICONS[name]}
     </svg>
   );
@@ -77,21 +70,24 @@ export default function Home() {
       <div data-progress className="fixed top-0 left-0 right-0 h-[3px] bg-[var(--brass-light)] origin-left scale-x-0 z-[60] pointer-events-none" aria-hidden="true" />
       <header data-header className="site-header sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[var(--rule)]">
         <div className="wrap h-[76px] flex items-center justify-between gap-6">
-          <Link href="/" aria-label="Rebuilth for Lawyers, home"><Wordmark /></Link>
+          <Link href="/" aria-label="Rebuilth for Lawyers, home"><Logo /></Link>
           <nav className="hidden lg:flex items-center gap-9 text-[17px] text-[var(--slate)]" aria-label="Main">
             <a href="#included" className="hover:text-[var(--ink)] transition-colors">What&apos;s included</a>
             <a href="#process" className="hover:text-[var(--ink)] transition-colors">Process</a>
             <a href="#faq" className="hover:text-[var(--ink)] transition-colors">FAQ</a>
             <a href="#audit" className="hover:text-[var(--ink)] transition-colors">Free website audit</a>
           </nav>
-          <a href={CONSULT} className="btn btn-brand !py-3 !px-4 sm:!px-5 !text-[15px] sm:!text-[16px] whitespace-nowrap"><span className="sm:hidden">Get started</span><span className="hidden sm:inline">Free consultation</span></a>
+          <div className="flex items-center gap-3">
+            <a href={CONSULT} className="!hidden sm:!inline-flex btn btn-brand !py-3 !px-5 !text-[16px] whitespace-nowrap">Free consultation</a>
+            <MobileMenu email={SITE.email} />
+          </div>
         </div>
       </header>
 
       <main>
         {/* ========== HERO ========== */}
-        <section data-hero-section className="relative bg-[var(--brand)] text-white overflow-hidden">
-          <div className="wrap pt-16 pb-24 md:pt-24 md:pb-32 grid grid-cols-1 xl:grid-cols-[0.92fr_1.08fr] gap-16 xl:gap-14 items-center">
+        <section id="top" data-hero-section className="relative bg-[var(--brand)] text-white overflow-hidden">
+          <div className="wrap pt-12 pb-20 md:pt-24 md:pb-32 grid grid-cols-1 xl:grid-cols-[0.92fr_1.08fr] gap-16 xl:gap-14 items-center">
             <div className="min-w-0 max-w-3xl">
               <p data-hero className="kicker text-[var(--brass-light)] mb-6">Websites for lawyers, done for you</p>
               <h1 data-hero-title className="display text-[clamp(2.9rem,6vw,4.9rem)] xl:text-[clamp(3.6rem,4.4vw,4.6rem)] 3xl:text-[5.8rem] mb-8">
@@ -114,7 +110,7 @@ export default function Home() {
         </section>
 
         {/* ========== SIGNS ========== */}
-        <section className="py-28 md:py-36">
+        <section className="py-20 md:py-36">
           <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-start">
             <div data-reveal className="lg:sticky lg:top-32">
               <h2 className="h2 mb-7">Does this sound like your firm?</h2>
@@ -140,7 +136,7 @@ export default function Home() {
         <BeforeAfter />
 
         {/* ========== EVERY PRACTICE (scroll highlight) ========== */}
-        <section className="py-28 md:py-40">
+        <section className="py-20 md:py-40 overflow-x-clip">
           <div className="wrap grid grid-cols-1 lg:grid-cols-[0.6fr_1.4fr] gap-12 lg:gap-20 items-start">
             <div data-reveal className="lg:sticky lg:top-40">
               <h2 className="h2 mb-6">Built for every practice.</h2>
@@ -155,7 +151,7 @@ export default function Home() {
         </section>
 
         {/* ========== FOUND EVERYWHERE ========== */}
-        <section className="py-28 md:py-36 bg-[var(--stone)] overflow-hidden">
+        <section className="py-20 md:py-36 bg-[var(--stone)] overflow-hidden">
           <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <div data-reveal>
               <h2 className="h2 mb-7">Found on Google, Maps and AI assistants.</h2>
@@ -171,7 +167,7 @@ export default function Home() {
         </section>
 
         {/* ========== WHAT'S INCLUDED ========== */}
-        <section id="included" className="py-28 md:py-36 scroll-mt-20">
+        <section id="included" className="py-20 md:py-36 scroll-mt-20">
           <div className="wrap">
             <div data-reveal className="max-w-3xl mb-16">
               <h2 className="h2 mb-6">Everything your firm needs online, in one plan.</h2>
@@ -192,7 +188,7 @@ export default function Home() {
         </section>
 
         {/* ========== LANGUAGES (sideways scroll) ========== */}
-        <section className="py-28 md:py-32 bg-[var(--brand)] text-white overflow-hidden">
+        <section className="py-20 md:py-32 bg-[var(--brand)] text-white overflow-hidden">
           <div className="wrap mb-14 md:mb-16">
             <div data-reveal className="max-w-3xl">
               <h2 className="h2 !text-white mb-6">Serve clients in their own language.</h2>
@@ -210,7 +206,7 @@ export default function Home() {
         </section>
 
         {/* ========== PROCESS ========== */}
-        <section id="process" className="py-28 md:py-36 scroll-mt-20">
+        <section id="process" className="py-20 md:py-36 scroll-mt-20">
           <div className="wrap grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-14 lg:gap-24 items-start">
             <div data-reveal className="lg:sticky lg:top-36">
               <h2 className="h2 mb-6">From first call to launch.</h2>
@@ -234,7 +230,7 @@ export default function Home() {
         </section>
 
         {/* ========== FAQ ========== */}
-        <section id="faq" className="py-28 md:py-36 bg-[var(--stone)] scroll-mt-20">
+        <section id="faq" className="py-20 md:py-36 bg-[var(--stone)] scroll-mt-20">
           <div className="wrap grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-24 items-start">
             <div data-reveal className="lg:sticky lg:top-36">
               <h2 className="h2 mb-6">Questions lawyers ask us.</h2>
@@ -245,7 +241,7 @@ export default function Home() {
         </section>
 
         {/* ========== WEBSITE AUDIT ========== */}
-        <section id="audit" className="py-28 md:py-36 bg-[var(--brand)] text-white scroll-mt-20">
+        <section id="audit" className="py-20 md:py-36 bg-[var(--brand)] text-white scroll-mt-20">
           <div className="wrap">
             <div data-reveal className="max-w-3xl mb-12">
               <h2 className="h2 !text-white mb-6">Audit your current website.</h2>
@@ -258,20 +254,22 @@ export default function Home() {
         </section>
 
         {/* ========== CONSULTATION ========== */}
-        <section id="consult" className="py-28 md:py-36 bg-[var(--stone)] scroll-mt-20">
-          <div className="wrap grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-14 lg:gap-24 items-start">
-            <div data-reveal>
+        <section id="consult" className="py-20 md:py-36 bg-[var(--stone)] scroll-mt-20">
+          <div className="wrap grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-x-24 gap-y-10 lg:gap-y-0 items-start">
+            <div data-reveal className="lg:col-start-1 lg:row-start-1">
               <h2 className="h2 mb-7">Request a free consultation.</h2>
-              <p className="lede measure mb-10">Tell us a little about your practice. We&apos;ll recommend exactly what to build and give you a fixed quote, with no obligation.</p>
-              <ul className="space-y-4 mb-12">
+              <p className="lede measure lg:mb-10">Tell us a little about your practice. We&apos;ll recommend exactly what to build and give you a fixed quote, with no obligation.</p>
+            </div>
+            <div data-clip className="relative shadow-[0_40px_90px_-50px_rgba(0,0,0,0.45)] lg:col-start-2 lg:row-start-1 lg:row-span-2">
+              <ConsultForm />
+            </div>
+            <div className="lg:col-start-1 lg:row-start-2">
+              <ul className="space-y-4 mb-10 lg:mb-12">
                 {["Your domain, website and every inquiry belong to you.", "Written with attorney advertising rules in mind.", "Nothing goes live without your approval."].map((t) => (
                   <li key={t} className="flex gap-4 text-[19px] text-[var(--ink)]"><Dot />{t}</li>
                 ))}
               </ul>
               <p className="text-[17px] text-[var(--slate)]">Prefer email? <a href={`mailto:${SITE.email}?subject=Website%20consultation`} className="text-link !font-normal">{SITE.email}</a></p>
-            </div>
-            <div data-clip className="relative shadow-[0_40px_90px_-50px_rgba(0,0,0,0.45)]">
-              <ConsultForm />
             </div>
           </div>
         </section>
@@ -282,7 +280,7 @@ export default function Home() {
         <div className="wrap">
           <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-12 pb-14 border-b border-white/10">
             <div>
-              <Wordmark light />
+              <Logo light />
               <p className="mt-5 text-[17px] leading-relaxed max-w-sm">Professional websites for lawyers in every practice area, written, built and set up for you.</p>
             </div>
             <div className="text-[17px] space-y-3">
@@ -306,6 +304,7 @@ export default function Home() {
         </div>
       </footer>
 
+      <MobileCTA />
       <ScrollFX />
     </>
   );

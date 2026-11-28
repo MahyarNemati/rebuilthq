@@ -7,7 +7,7 @@ function Stars() {
 
 export default function PresenceVisual() {
   return (
-    <div className="relative h-[560px] sm:h-[600px]" role="img" aria-label="Your firm shown on Google Maps, in an AI assistant answer and on a legal directory profile">
+    <div className="relative h-[650px] sm:h-[600px]" role="img" aria-label="Your firm shown on Google Maps, in an AI assistant answer and on a legal directory profile">
       {/* Google Maps style local result */}
       <div data-parallax="0.12" className="absolute left-0 top-0 w-[86%] sm:w-[70%] bg-white overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)]" style={{ borderRadius: 8 }} aria-hidden="true">
         <svg viewBox="0 0 400 150" className="w-full h-[130px] block bg-[#EDEDEB]">
@@ -32,7 +32,7 @@ export default function PresenceVisual() {
       </div>
 
       {/* AI assistant answer */}
-      <div data-parallax="0.28" className="absolute right-0 top-[150px] sm:top-[170px] w-[88%] sm:w-[64%] bg-[#161616] text-white px-6 py-5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]" style={{ borderRadius: 8 }} aria-hidden="true">
+      <div data-parallax="0.28" className="absolute right-0 top-[262px] sm:top-[170px] w-[92%] sm:w-[64%] bg-[#161616] text-white px-6 py-5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]" style={{ borderRadius: 8 }} aria-hidden="true">
         <p className="text-[14px] text-white/50 mb-3">AI assistant</p>
         <p className="text-[15.5px] text-white/80 mb-3 pl-3 border-l-2 border-white/20">Who is a good estate planning lawyer near me?</p>
         <p className="text-[15.5px] leading-relaxed text-white/90">
@@ -42,7 +42,7 @@ export default function PresenceVisual() {
       </div>
 
       {/* Legal directory profile */}
-      <div data-parallax="0.06" className="absolute left-[6%] sm:left-[10%] bottom-0 w-[80%] sm:w-[58%] bg-white px-5 py-4 flex items-center gap-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]" style={{ borderRadius: 8 }} aria-hidden="true">
+      <div data-parallax="0.06" className="absolute left-[3%] sm:left-[10%] bottom-0 w-[86%] sm:w-[58%] bg-white px-5 py-4 flex items-center gap-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]" style={{ borderRadius: 8 }} aria-hidden="true">
         <span className="w-12 h-12 rounded-full bg-[#EDEDEB] flex items-center justify-center text-[18px] text-[#161616] flex-shrink-0" style={{ fontFamily: "var(--font-serif)" }}>YF</span>
         <span className="min-w-0">
           <span className="block text-[16.5px] text-[#161616]" style={{ fontFamily: "var(--font-serif)" }}>Your Firm, PLLC</span>

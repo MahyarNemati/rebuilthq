@@ -49,6 +49,8 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE.url}/#org`,
+      logo: `${SITE.url}/apple-icon.png`,
+      image: `${SITE.url}/opengraph-image`,
       name: SITE.fullName,
       alternateName: SITE.name,
       url: SITE.url,
