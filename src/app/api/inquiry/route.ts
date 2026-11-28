@@ -25,6 +25,9 @@ const InquirySchema = z.object({
 
 type Inquiry = z.infer<typeof InquirySchema>;
 
+// Leads go here unless LEAD_NOTIFY_EMAIL overrides it (comma-separated for several).
+const DEFAULT_NOTIFY_EMAIL = "mntleotest@gmail.com";
+
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 }
@@ -46,8 +49,8 @@ function summary(l: Inquiry) {
 
 async function sendEmail(l: Inquiry) {
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.LEAD_NOTIFY_EMAIL;
-  if (!key || !to) return false;
+  const to = process.env.LEAD_NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL;
+  if (!key) return false;
   const from = process.env.LEAD_FROM_EMAIL || "Rebuilth Leads <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
