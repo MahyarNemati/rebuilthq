@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import nodemailer from "nodemailer";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 // Lead capture for the free consultation form.
 //
 // Delivery (configure any of these in Vercel → Settings → Environment Variables):
+//   SMTP_USER + SMTP_PASS (free: Gmail App Password) → email via SMTP
 //   RESEND_API_KEY + LEAD_NOTIFY_EMAIL (+ optional LEAD_FROM_EMAIL) → email via Resend
 //   LEAD_WEBHOOK_URL (or SLACK_WEBHOOK_URL) → Slack / Zapier / Make / Google Sheets webhook
 // Every lead is also written to the Vercel function logs as a fallback.
@@ -45,6 +47,30 @@ function summary(l: Inquiry) {
     `Website: ${l.website || "—"}`,
     `Notes: ${l.message || "—"}`,
   ].join("\n");
+}
+
+// Free option: Gmail (or Brevo, Mailjet...) over SMTP.
+//   SMTP_USER + SMTP_PASS (Gmail App Password), optional SMTP_HOST / SMTP_PORT / SMTP_FROM
+async function sendSmtp(l: Inquiry) {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!user || !pass) return false;
+  const port = Number(process.env.SMTP_PORT) || 465;
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
+  await transport.sendMail({
+    from: process.env.SMTP_FROM || `Rebuilth Leads <${user}>`,
+    to: (process.env.LEAD_NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL).split(",").map((s) => s.trim()),
+    replyTo: l.email,
+    subject: `New consultation request: ${l.firm} (${l.practiceArea}, ${l.city})`,
+    html: `<pre style="font:14px/1.6 ui-monospace,monospace">${escapeHtml(summary(l))}</pre>`,
+    text: summary(l),
+  });
+  return true;
 }
 
 async function sendEmail(l: Inquiry) {
@@ -100,7 +126,7 @@ export async function POST(req: NextRequest) {
   // Fallback record in Vercel logs (Project → Logs, search "[LEAD]").
   console.log("[LEAD]", JSON.stringify({ ...lead, hp: undefined, submittedAt: new Date().toISOString() }));
 
-  const results = await Promise.allSettled([sendEmail(lead), sendWebhook(lead)]);
+  const results = await Promise.allSettled([sendSmtp(lead), sendEmail(lead), sendWebhook(lead)]);
   results.forEach((r) => {
     if (r.status === "rejected") console.error("[LEAD] delivery failed:", r.reason instanceof Error ? r.reason.message : r.reason);
   });
