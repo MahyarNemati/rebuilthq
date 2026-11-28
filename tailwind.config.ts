@@ -8,6 +8,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        "3xl": "1800px",
+        // the before/after scene only pins when the screen is wide AND tall enough to hold it
+        pin: { raw: "(min-width: 1024px) and (min-height: 740px)" },
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

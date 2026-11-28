@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
-// Lead capture for the "Free AI Visibility Audit" form.
+// Lead capture for the free consultation form.
 //
 // Delivery (configure any of these in Vercel → Settings → Environment Variables):
 //   RESEND_API_KEY + LEAD_NOTIFY_EMAIL (+ optional LEAD_FROM_EMAIL) → email via Resend
@@ -17,6 +17,7 @@ const InquirySchema = z.object({
   city: z.string().trim().min(1).max(120),
   website: z.string().trim().max(300).optional().default(""),
   practiceArea: z.string().trim().min(1).max(80),
+  hasWebsite: z.enum(["none", "outdated", "ok"]).optional().default("none"),
   languages: z.array(z.string().max(40)).max(12).optional().default([]),
   message: z.string().trim().max(2000).optional().default(""),
   hp: z.string().optional().default(""),
@@ -30,7 +31,8 @@ function escapeHtml(s: string) {
 
 function summary(l: Inquiry) {
   return [
-    `New audit request — ${l.firm}`,
+    `New consultation request — ${l.firm}`,
+    `Current website: ${{ none: "No website yet", outdated: "Has one, needs work", ok: "Has one, happy with it" }[l.hasWebsite]}`,
     `Name: ${l.name}`,
     `Email: ${l.email}`,
     `Phone: ${l.phone || "—"}`,
@@ -46,7 +48,7 @@ async function sendEmail(l: Inquiry) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_NOTIFY_EMAIL;
   if (!key || !to) return false;
-  const from = process.env.LEAD_FROM_EMAIL || "RebuiltHQ Leads <onboarding@resend.dev>";
+  const from = process.env.LEAD_FROM_EMAIL || "Rebuilth Leads <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -54,7 +56,7 @@ async function sendEmail(l: Inquiry) {
       from,
       to: to.split(",").map((s) => s.trim()),
       reply_to: l.email,
-      subject: `New audit request: ${l.firm} (${l.practiceArea}, ${l.city})`,
+      subject: `New consultation request: ${l.firm} (${l.practiceArea}, ${l.city})`,
       html: `<pre style="font:14px/1.6 ui-monospace,monospace">${escapeHtml(summary(l))}</pre>`,
       text: summary(l),
     }),

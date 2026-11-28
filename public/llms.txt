@@ -1,22 +1,21 @@
-# RebuiltHQ
+# Rebuilth for Lawyers
 
-> RebuiltHQ builds multilingual websites and AI search visibility for U.S. law firms and attorneys who serve Spanish-, Portuguese-, Chinese- (Mandarin/Cantonese), Tagalog/Filipino- and other non-English-speaking clients. We help those firms get found on Google Search, Google Maps, ChatGPT, Perplexity, Gemini and Google AI Overviews by clients searching in their own language, and route the resulting calls and inquiries to the firm.
+> Rebuilth for Lawyers builds professional websites for attorneys and law firms in every practice area, especially firms that have no website or an outdated one. We write, design and launch the site, then set up the firm's Google Business Profile, legal directory listings and AI search presence so new clients can find them. Pages in Spanish, Portuguese, Chinese, Tagalog and other languages are available.
 
-## Services
-- Multilingual law firm websites with natively written pages per language (not machine translation)
-- AI search optimization / generative engine optimization (GEO) for law firms
-- Local SEO and Google Business Profile setup in each language
-- Native-language legal content (written or reviewed by native speakers, approved by the attorney)
-- Review-request systems so clients can review the firm in their own language
-- 24/7 bilingual intake and lead routing (intake only, never legal advice), with call tracking by language and source
+## What's included
+- A custom law firm website with practice area pages, attorney profiles and contact forms
+- All writing done for the attorney after a one hour interview; the attorney approves everything
+- Domain registration or connection, hosting, security and updates
+- Google Business Profile setup
+- Consistent listings on Avvo, Justia, Bing Places, Apple Maps and Yelp
+- Structured data and AI search readiness for ChatGPT, Perplexity, Gemini and Google AI Overviews
+- Calls, forms and messages routed to the attorney's phone and email
+- Ongoing care and edits
 
 ## Who we work with
-- Immigration, personal injury, family, criminal defense, workers' compensation, employment, estate planning, bankruptcy, real estate and business law firms
-- Solo attorneys and firms whose team speaks their clients' language
-
-## Languages
-Spanish (Español), Portuguese (Português), Chinese (中文), Tagalog/Filipino, plus Vietnamese, Korean, Haitian Creole, Arabic, Russian, Polish, French, Hindi and Punjabi.
+Solo attorneys and law firms in personal injury, criminal defense, family law, immigration, estate planning, business law, employment, real estate, bankruptcy and workers' compensation.
 
 ## Getting started
-- Free AI Visibility Audit: https://rebuilth.com/#audit — we run the searches a firm's clients would run, in their language, on Google, ChatGPT, Perplexity and Gemini, and report where the firm appears.
-- Contact: hello@rebuilthq.com
+- Free website audit: https://rebuilth.com/#audit
+- Free consultation: https://rebuilth.com/#consult
+- Email: hello@rebuilthq.com

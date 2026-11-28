@@ -1,45 +1,37 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "RebuiltHQ — Multilingual law firm websites & AI search marketing";
+export const alt = "Rebuilth for Lawyers: law firm websites, built and set up for you";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OGImage() {
+const TEXT = "Rebuilth for Lawyers A proper website your law firm. Built and set up you.";
+
+async function newsreader() {
+  // Fetch only the glyphs we need, at build time, for the share image.
+  const css = await fetch(`https://fonts.googleapis.com/css2?family=Newsreader:opsz@72&text=${encodeURIComponent(TEXT)}`, {
+    headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_8_8) AppleWebKit/534.30 (KHTML, like Gecko) Safari/534.30" },
+  }).then((r) => r.text());
+  const url = css.match(/src: url\((.+?)\) format/)?.[1];
+  return url ? fetch(url).then((r) => r.arrayBuffer()) : null;
+}
+
+export default async function OGImage() {
+  const font = await newsreader().catch(() => null);
+  const serif = font ? "Newsreader" : "serif";
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px 80px",
-          background: "linear-gradient(135deg, #FAF9F6 0%, #F5F1EB 100%)",
-          color: "#16202E",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 52, height: 52, borderRadius: 12, background: "#16202E", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 700 }}>R</div>
-          <div style={{ fontSize: 32, fontWeight: 700 }}>RebuiltHQ</div>
-          <div style={{ fontSize: 20, color: "#8E8F93", letterSpacing: 3, marginLeft: 8 }}>FOR LAW FIRMS</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "76px 84px", background: "#151515", color: "#fff" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
+          <div style={{ fontSize: 46, fontFamily: serif }}>Rebuilth</div>
+          <div style={{ fontSize: 28, color: "#CBA463", fontFamily: serif }}>for Lawyers</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 700, letterSpacing: -2 }}>Your next client is</div>
-          <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 700, letterSpacing: -2, display: "flex" }}>
-            searching in&nbsp;<span style={{ color: "#A3341F" }}>Spanish.</span>
-          </div>
-          <div style={{ fontSize: 30, color: "#545A63", marginTop: 28 }}>
-            Get found on Google, ChatGPT &amp; AI search — in your clients&apos; language.
-          </div>
+          <div style={{ fontSize: 80, lineHeight: 1.05, fontFamily: serif, letterSpacing: -2 }}>A proper website for your law firm.</div>
+          <div style={{ fontSize: 80, lineHeight: 1.05, fontFamily: serif, letterSpacing: -2, color: "#CBA463" }}>Built and set up for you.</div>
         </div>
-        <div style={{ display: "flex", gap: 14 }}>
-          {["Español", "Português", "Tagalog", "+ more"].map((l) => (
-            <div key={l} style={{ fontSize: 22, padding: "10px 22px", borderRadius: 99, border: "2px solid #E8E4DE", background: "#fff", color: "#545A63" }}>{l}</div>
-          ))}
-        </div>
+        <div style={{ display: "flex", height: 3, width: 120, background: "#CBA463" }} />
       </div>
     ),
-    size
+    { ...size, fonts: font ? [{ name: "Newsreader", data: font, style: "normal", weight: 400 }] : [] }
   );
 }

@@ -1,114 +1,72 @@
-// Shared site content — used by the homepage and by the JSON-LD in layout.tsx,
+// Shared site content, used by the homepage and by the JSON-LD in layout.tsx
 // so search engines and AI assistants read exactly what visitors read.
+// House style: no dashes or hyphens in visible copy.
 
 export const SITE = {
-  name: "RebuiltHQ",
+  name: "Rebuilth",
+  fullName: "Rebuilth for Lawyers",
   url: "https://rebuilth.com",
   email: "hello@rebuilthq.com",
-  tagline: "Multilingual websites & AI search visibility for law firms",
+  tagline: "Law firm websites, built and set up for you",
   description:
-    "RebuiltHQ builds multilingual law firm websites and gets attorneys found on Google, ChatGPT, Perplexity, Gemini and Google AI Overviews by clients searching in Spanish, Portuguese, Chinese, Tagalog and more.",
+    "Rebuilth for Lawyers builds professional websites for attorneys in every practice area who don't have one, or have one that isn't working. We write, design and launch the site, then set up your Google profile, legal directories and AI search presence so new clients can find you.",
 };
 
-export const LANGUAGES = [
-  {
-    code: "es",
-    name: "Spanish",
-    native: "Español",
-    speakers: "~42M",
-    speakersNote: "speak Spanish at home in the U.S.",
-    markets: ["Los Angeles", "Houston", "Miami", "New York", "Phoenix", "Dallas", "Chicago"],
-    search: "abogado de accidentes cerca de mí",
-    searchEn: "accident lawyer near me",
-  },
-  {
-    code: "pt",
-    name: "Portuguese",
-    native: "Português",
-    speakers: "Growing",
-    speakersNote: "Brazilian, Portuguese & Cape Verdean communities",
-    markets: ["Boston", "Framingham", "Newark", "Orlando", "Miami", "Danbury"],
-    search: "advogado de imigração que fala português",
-    searchEn: "immigration lawyer who speaks Portuguese",
-  },
-  {
-    code: "zh",
-    name: "Chinese",
-    native: "中文",
-    speakers: "~3.5M",
-    speakersNote: "speak Mandarin or Cantonese at home",
-    markets: ["New York (Flushing)", "San Francisco", "San Gabriel Valley", "Seattle", "Boston"],
-    search: "附近会说中文的律师",
-    searchEn: "Chinese-speaking lawyer nearby",
-  },
-  {
-    code: "tl",
-    name: "Filipino",
-    native: "Tagalog",
-    speakers: "~1.7M",
-    speakersNote: "speak Tagalog or Filipino at home",
-    markets: ["Los Angeles", "San Diego", "Bay Area", "Honolulu", "Las Vegas", "Jersey City"],
-    search: "abogado na nagsasalita ng Tagalog",
-    searchEn: "lawyer who speaks Tagalog",
-  },
-];
-
-export const MORE_LANGUAGES = [
-  "Tiếng Việt",
-  "한국어",
-  "Kreyòl Ayisyen",
-  "العربية",
-  "Русский",
-  "Polski",
-  "Français",
-  "हिन्दी",
-  "ਪੰਜਾਬੀ",
-];
-
 export const PRACTICE_AREAS = [
+  "Personal injury",
+  "Criminal defense",
+  "Family law",
   "Immigration",
-  "Personal Injury",
-  "Family Law",
-  "Criminal Defense",
-  "Workers' Comp",
+  "Estate planning",
+  "Business law",
   "Employment",
-  "Estate Planning",
+  "Real estate",
   "Bankruptcy",
-  "Real Estate",
-  "Business Law",
+  "Workers' compensation",
+];
+
+export const LANGUAGES = [
+  { code: "es", native: "Español" },
+  { code: "pt", native: "Português" },
+  { code: "zh", native: "中文" },
+  { code: "tl", native: "Tagalog" },
+  { code: "vi", native: "Tiếng Việt" },
+  { code: "ko", native: "한국어" },
+  { code: "ht", native: "Kreyòl" },
+  { code: "ru", native: "Русский" },
 ];
 
 export const FAQS = [
   {
-    q: "Who do you work with?",
-    a: "Law firms and solo attorneys who serve clients in a language other than English — Spanish, Portuguese, Chinese (Mandarin or Cantonese), Tagalog/Filipino, and others. If someone at your firm speaks your clients' language, we make sure those clients can find you.",
+    q: "I don't have a website at all. Where do we start?",
+    a: "With a short call. We learn about your practice and your clients, then handle everything from there: your domain, the design, the writing, the launch and your Google profile. Many firms we work with start with nothing more than a directory listing.",
   },
   {
-    q: "What is AI search optimization (GEO)?",
-    a: "More people now ask ChatGPT, Perplexity, Gemini or Google's AI Overviews for a lawyer instead of scrolling through ten blue links. Those assistants recommend firms they can clearly understand and verify. Generative engine optimization (GEO) means structuring your website, profiles, reviews and content so AI assistants can read, trust and cite your firm — in every language you serve.",
+    q: "How much of my time does this take?",
+    a: "Very little. Plan on one conversation of about an hour so we can write your pages, then a review of the draft before launch. We do the writing, design, setup and technical work.",
   },
   {
-    q: "Do you just run my site through Google Translate?",
-    a: "No. Machine-translated pages read badly to clients and rank poorly. We build real pages for each language, written or reviewed by native speakers, with the legal terms your clients actually search for. You review and approve everything before it goes live.",
+    q: "Do you work with my practice area?",
+    a: "Yes. We build websites for solo attorneys and firms in every practice area, from personal injury and criminal defense to estate planning, business law and immigration. Each site is written for the clients that practice serves.",
   },
   {
-    q: "Can you guarantee I'll show up in ChatGPT or rank #1 on Google?",
-    a: "No honest agency can guarantee rankings or AI recommendations — and lawyer advertising rules discourage those kinds of promises anyway. What we do is build every signal these systems rely on, then track where you appear each month across Google and the major AI assistants, in each language.",
+    q: "Do I own the website?",
+    a: "Yes. Your domain, your website, your content and every inquiry it brings in belong to your firm. If you ever leave, you take all of it with you.",
   },
   {
-    q: "Is this compliant with attorney advertising rules?",
-    a: "We write with bar advertising rules in mind: no guaranteed outcomes, no misleading claims, no 'specialist' language unless you're certified, and the disclaimers your state requires. You stay in control — nothing publishes without your approval, and final compliance responsibility stays with your firm.",
+    q: "Is the website compliant with attorney advertising rules?",
+    a: "We write with bar advertising rules in mind: no guaranteed outcomes, no misleading claims, no specialist language unless you are certified, and the disclaimers your state requires. Nothing goes live without your approval, and final compliance responsibility stays with your firm.",
   },
   {
-    q: "How do the leads reach me?",
-    a: "Calls, form submissions and after-hours intake messages go straight to you — by phone, text or email, tagged with the language and where the lead came from. You own every lead; we never share or resell them.",
+    q: "Will I show up on Google and in ChatGPT?",
+    a: "We set up everything search engines and AI assistants rely on: a fast, well organized site, your Google Business Profile, legal directory listings and clear details about what you do and where. No honest agency can guarantee rankings, so we don't. We show you where you appear and keep improving it.",
   },
   {
-    q: "I already have a website. Do I need a new one?",
-    a: "Not always. Your free audit tells you whether we can add language sections and AI-search structure to your current site, or whether a rebuild will get you there faster. Either way, you keep your domain.",
+    q: "Can my website be in another language too?",
+    a: "Yes. If you serve clients in Spanish, Portuguese, Chinese, Tagalog or another language, we build full pages in that language, written or reviewed by native speakers.",
   },
   {
     q: "How long does it take?",
-    a: "A new multilingual site typically launches in a few weeks. Local and AI search visibility builds over the following months as your pages, profiles and reviews are discovered and trusted.",
+    a: "A new law firm website typically launches within a few weeks of our first conversation, depending on how many pages you need and how quickly you review the draft.",
   },
 ];
