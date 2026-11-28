@@ -6,6 +6,7 @@ import PresenceVisual from "@/components/PresenceVisual";
 import SiteAudit from "@/components/SiteAudit";
 import ConsultForm from "@/components/ConsultForm";
 import ScrollFX from "@/components/ScrollFX";
+import Faq from "@/components/Faq";
 import { FAQS, LANGUAGES, PRACTICE_AREAS, SITE } from "@/lib/site";
 
 // House style: no dashes or hyphens in visible copy.
@@ -61,7 +62,7 @@ function Wordmark({ light = false }: { light?: boolean }) {
 
 function Icon({ name }: { name: string }) {
   return (
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg data-draw width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {ICONS[name]}
     </svg>
   );
@@ -73,7 +74,8 @@ export default function Home() {
   return (
     <>
       {/* ========== HEADER ========== */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[var(--rule)]">
+      <div data-progress className="fixed top-0 left-0 right-0 h-[3px] bg-[var(--brass-light)] origin-left scale-x-0 z-[60] pointer-events-none" aria-hidden="true" />
+      <header data-header className="site-header sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[var(--rule)]">
         <div className="wrap h-[76px] flex items-center justify-between gap-6">
           <Link href="/" aria-label="Rebuilth for Lawyers, home"><Wordmark /></Link>
           <nav className="hidden lg:flex items-center gap-9 text-[17px] text-[var(--slate)]" aria-label="Main">
@@ -92,7 +94,7 @@ export default function Home() {
           <div className="wrap pt-16 pb-24 md:pt-24 md:pb-32 grid grid-cols-1 xl:grid-cols-[0.92fr_1.08fr] gap-16 xl:gap-14 items-center">
             <div className="min-w-0 max-w-3xl">
               <p data-hero className="kicker text-[var(--brass-light)] mb-6">Websites for lawyers, done for you</p>
-              <h1 data-hero className="display text-[clamp(2.9rem,6vw,4.9rem)] xl:text-[clamp(3.6rem,4.4vw,4.6rem)] 3xl:text-[5.8rem] mb-8">
+              <h1 data-hero-title className="display text-[clamp(2.9rem,6vw,4.9rem)] xl:text-[clamp(3.6rem,4.4vw,4.6rem)] 3xl:text-[5.8rem] mb-8">
                 A proper website for your law firm. Built and set up for you.
               </h1>
               <p data-hero className="text-[20px] md:text-[21px] leading-[1.6] text-white/75 measure mb-10">
@@ -105,7 +107,7 @@ export default function Home() {
             </div>
             <div className="hero-stage min-w-0 w-full max-w-3xl xl:max-w-none mx-auto">
               <div data-hero-mock className="hero-tilt">
-                <HeroShowcase />
+                <div data-hero-mouse><HeroShowcase /></div>
               </div>
             </div>
           </div>
@@ -164,7 +166,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <PresenceVisual />
+            <div data-clip><PresenceVisual /></div>
           </div>
         </section>
 
@@ -198,10 +200,10 @@ export default function Home() {
             </div>
           </div>
           <div className="space-y-4" aria-hidden="true">
-            <div data-marquee="left" className="flex gap-16 pl-8 w-max">
+            <div data-marquee="left" className="flex gap-16 pl-16 w-max">
               {[...LANGUAGES, ...LANGUAGES].map((l, i) => (<span key={i} className="lang-word text-white" lang={l.code}>{l.native}</span>))}
             </div>
-            <div data-marquee="right" className="flex gap-16 pl-8 w-max">
+            <div data-marquee="right" className="flex gap-16 pl-16 w-max">
               {[...LANGUAGES.slice(4), ...LANGUAGES, ...LANGUAGES.slice(0, 4)].map((l, i) => (<span key={i} className="lang-word text-[var(--brass-light)]/80" lang={l.code}>{l.native}</span>))}
             </div>
           </div>
@@ -238,17 +240,7 @@ export default function Home() {
               <h2 className="h2 mb-6">Questions lawyers ask us.</h2>
               <p className="lede">Something else on your mind? Email <a href={`mailto:${SITE.email}`} className="text-link !font-normal">{SITE.email}</a></p>
             </div>
-            <div>
-              {FAQS.map((f) => (
-                <details key={f.q} className="faq border-b border-[var(--rule)] first:border-t">
-                  <summary className="flex items-start justify-between gap-6 py-7">
-                    <span className="text-[23px] leading-snug text-[var(--ink)]" style={{ fontFamily: "var(--font-serif)" }}>{f.q}</span>
-                    <span className="faq-icon text-[30px] leading-none text-[var(--brass)] mt-0.5" aria-hidden="true">+</span>
-                  </summary>
-                  <p className="pb-8 -mt-2 body-lg measure">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <Faq items={FAQS} />
           </div>
         </section>
 
@@ -258,7 +250,7 @@ export default function Home() {
             <div data-reveal className="max-w-3xl mb-12">
               <h2 className="h2 !text-white mb-6">Audit your current website.</h2>
               <p className="text-[21px] leading-relaxed text-white/70 measure">
-                Enter your website address. We&apos;ll check the 13 things that matter most for a law firm website, from phone use to AI search, and show you where you stand in seconds.
+                Enter your website address. We&apos;ll run 32 checks on what matters most for a law firm website, from Google and phone use to client trust and AI search, and show you where you stand in seconds.
               </p>
             </div>
             <SiteAudit />
@@ -278,7 +270,7 @@ export default function Home() {
               </ul>
               <p className="text-[17px] text-[var(--slate)]">Prefer email? <a href={`mailto:${SITE.email}?subject=Website%20consultation`} className="text-link !font-normal">{SITE.email}</a></p>
             </div>
-            <div data-reveal className="relative shadow-[0_40px_90px_-50px_rgba(0,0,0,0.45)]">
+            <div data-clip className="relative shadow-[0_40px_90px_-50px_rgba(0,0,0,0.45)]">
               <ConsultForm />
             </div>
           </div>
@@ -286,7 +278,7 @@ export default function Home() {
       </main>
 
       {/* ========== FOOTER ========== */}
-      <footer className="bg-[var(--brand-deep)] text-white/70 pt-20 pb-12">
+      <footer className="bg-[var(--brand-deep)] text-white/70 pt-20 pb-12 overflow-hidden">
         <div className="wrap">
           <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-12 pb-14 border-b border-white/10">
             <div>
@@ -308,6 +300,9 @@ export default function Home() {
             <span>&copy; {new Date().getFullYear()} {SITE.fullName}. All rights reserved.</span>
             <span className="max-w-xl md:text-right">Rebuilth is a web design and marketing company, not a law firm, and does not provide legal advice.</span>
           </div>
+        </div>
+        <div className="overflow-hidden mt-16 -mb-12" aria-hidden="true">
+          <p data-parallax="0.12" className="footer-mark text-center">Rebuilth</p>
         </div>
       </footer>
 

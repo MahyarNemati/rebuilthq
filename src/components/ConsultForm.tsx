@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { smoothScrollTo } from "@/lib/scroll";
 import { PRACTICE_AREAS } from "@/lib/site";
 import { formatCity, formatEmail, formatFirm, formatName, formatPhone, formatWebsite, isEmail, phoneDigits } from "@/lib/formatters";
 
@@ -62,7 +63,7 @@ export default function ConsultForm() {
       }));
       setError("");
       setStepIdx(detail.email ? 1 : 0);
-      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      smoothScrollTo(rootRef.current, "center");
       setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 650);
     };
     window.addEventListener("consult:start", onStart);

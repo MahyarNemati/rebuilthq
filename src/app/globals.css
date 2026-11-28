@@ -108,8 +108,17 @@ sup.fn { font-size: 0.6em; vertical-align: super; line-height: 0; color: var(--b
 .btn:active { transform: translateY(1px); }
 .btn-brand { background: var(--ink); color: #fff; }
 .btn-brand:hover { background: var(--brand-soft); }
-.btn-brass { background: var(--brass-light); color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+.btn-brass { background: var(--brass-light); color: var(--ink); position: relative; overflow: hidden; isolation: isolate; }
 .btn-brass:hover { background: #D8B679; }
+/* a soft gold sheen sweeps across on hover */
+.btn-brass::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn-brass:hover::after { transform: translateX(130%); }
 .btn-ghost-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.32); }
 .btn-ghost-light:hover { border-color: #fff; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -181,11 +190,54 @@ sup.fn { font-size: 0.6em; vertical-align: super; line-height: 0; color: var(--b
   white-space: nowrap;
 }
 
-/* ============ FAQ ============ */
-.faq summary { list-style: none; cursor: pointer; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq .faq-icon { transition: transform 0.25s ease; }
-.faq[open] .faq-icon { transform: rotate(45deg); }
+/* ============ FAQ (one open at a time) ============ */
+.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.faq-item.is-open .faq-panel { grid-template-rows: 1fr; }
+.faq-panel > div { visibility: hidden; transition: visibility 0s linear 0.55s; }
+.faq-item.is-open .faq-panel > div { visibility: visible; transition-delay: 0s; }
+.faq-panel p { opacity: 0; transform: translateY(-8px); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.faq-item.is-open .faq-panel p { opacity: 1; transform: none; transition-delay: 0.1s; }
+.faq-plus { position: relative; width: 20px; height: 20px; flex-shrink: 0; }
+.faq-plus::before, .faq-plus::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  background: var(--brass); border-radius: 2px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq-plus::after { transform: rotate(90deg); }
+.faq-item.is-open .faq-plus::before { transform: rotate(180deg); }
+.faq-item.is-open .faq-plus::after { transform: rotate(180deg); }
+
+/* ============ HEADER, PROGRESS, SMOOTH SCROLL ============ */
+html.lenis { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.site-header { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease; }
+.site-header.is-scrolled { box-shadow: 0 12px 30px -24px rgba(0,0,0,0.4); }
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-hidden:focus-within { transform: none; }
+
+/* headline lines rise out of a mask; room for descenders */
+.split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+/* ============ AUDIT RESULTS ============ */
+.audit-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.28) transparent; overscroll-behavior: contain; scroll-behavior: smooth; }
+.audit-scroll::-webkit-scrollbar { width: 6px; }
+.audit-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 6px; }
+.audit-scroll:focus-visible { outline-offset: 6px; }
+.audit-item { animation: step-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* ============ FOOTER ============ */
+.footer-mark {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 21vw, 24rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: rgba(255,255,255,0.055);
+  white-space: nowrap;
+  user-select: none;
+}
 
 /* ============ STEP FORM ============ */
 .step-input {
@@ -231,6 +283,8 @@ sup.fn { font-size: 0.6em; vertical-align: super; line-height: 0; color: var(--b
   transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 .timeline-step.is-active .timeline-num { background: var(--ink); border-color: var(--ink); color: var(--brass-light); }
+.fx .timeline-step > div { opacity: 0.35; transform: translateX(10px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.fx .timeline-step.is-active > div { opacity: 1; transform: none; }
 
 /* ============ LEGACY (used by /admin and /demo) ============ */
 .glass-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; }
@@ -262,5 +316,6 @@ sup.fn { font-size: 0.6em; vertical-align: super; line-height: 0; color: var(--b
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .step-enter { animation: none; }
+  .step-enter, .audit-item { animation: none; }
+  .faq-panel, .faq-panel p, .faq-plus::before, .faq-plus::after, .site-header, .btn-brass::after { transition: none; }
 }
