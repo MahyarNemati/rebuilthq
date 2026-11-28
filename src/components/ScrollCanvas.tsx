@@ -129,10 +129,10 @@ export default function ScrollCanvas() {
 
             if (dist < maxDist) {
               const alpha = (1 - dist / maxDist) * connectionAlpha;
-              // Pulse color from orange to blue based on expand phase
-              const r = Math.round(255 - expandPhase * 200);
-              const g = Math.round(87 + expandPhase * 80);
-              const b = Math.round(34 + expandPhase * 180);
+              // Pulse color from brass to soft blue based on expand phase
+              const r = Math.round(196 - expandPhase * 60);
+              const g = Math.round(152 + expandPhase * 20);
+              const b = Math.round(82 + expandPhase * 130);
               ctx.beginPath();
               ctx.strokeStyle = `rgba(${r},${g},${b},${alpha})`;
               ctx.lineWidth = 0.8;
@@ -151,9 +151,9 @@ export default function ScrollCanvas() {
 
         // Glow
         const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, size * 4);
-        const r = Math.round(255 - expandPhase * 200);
-        const g = Math.round(87 + expandPhase * 80);
-        const b = Math.round(34 + expandPhase * 180);
+        const r = Math.round(196 - expandPhase * 60);
+        const g = Math.round(152 + expandPhase * 20);
+        const b = Math.round(82 + expandPhase * 130);
         gradient.addColorStop(0, `rgba(${r},${g},${b},${alpha * 0.3})`);
         gradient.addColorStop(1, `rgba(${r},${g},${b},0)`);
         ctx.fillStyle = gradient;
@@ -171,8 +171,8 @@ export default function ScrollCanvas() {
       // Central glow during pulse phase
       if (pulsePhase > 0.1) {
         const glowGradient = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.min(w, h) * 0.3);
-        glowGradient.addColorStop(0, `rgba(255,87,34,${pulsePhase * 0.06})`);
-        glowGradient.addColorStop(1, "rgba(255,87,34,0)");
+        glowGradient.addColorStop(0, `rgba(196,152,82,${pulsePhase * 0.07})`);
+        glowGradient.addColorStop(1, "rgba(196,152,82,0)");
         ctx.fillStyle = glowGradient;
         ctx.fillRect(0, 0, w, h);
       }

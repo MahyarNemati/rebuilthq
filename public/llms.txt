@@ -1,0 +1,22 @@
+# RebuiltHQ
+
+> RebuiltHQ builds multilingual websites and AI search visibility for U.S. law firms and attorneys who serve Spanish-, Portuguese-, Chinese- (Mandarin/Cantonese), Tagalog/Filipino- and other non-English-speaking clients. We help those firms get found on Google Search, Google Maps, ChatGPT, Perplexity, Gemini and Google AI Overviews by clients searching in their own language, and route the resulting calls and inquiries to the firm.
+
+## Services
+- Multilingual law firm websites with natively written pages per language (not machine translation)
+- AI search optimization / generative engine optimization (GEO) for law firms
+- Local SEO and Google Business Profile setup in each language
+- Native-language legal content (written or reviewed by native speakers, approved by the attorney)
+- Review-request systems so clients can review the firm in their own language
+- 24/7 bilingual intake and lead routing (intake only, never legal advice), with call tracking by language and source
+
+## Who we work with
+- Immigration, personal injury, family, criminal defense, workers' compensation, employment, estate planning, bankruptcy, real estate and business law firms
+- Solo attorneys and firms whose team speaks their clients' language
+
+## Languages
+Spanish (Español), Portuguese (Português), Chinese (中文), Tagalog/Filipino, plus Vietnamese, Korean, Haitian Creole, Arabic, Russian, Polish, French, Hindi and Punjabi.
+
+## Getting started
+- Free AI Visibility Audit: https://rebuilth.com/#audit — we run the searches a firm's clients would run, in their language, on Google, ChatGPT, Perplexity and Gemini, and report where the firm appears.
+- Contact: hello@rebuilthq.com

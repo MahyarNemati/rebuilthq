@@ -3,6 +3,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    // The old /book page needs a database that isn't configured — send visitors to the audit form instead.
+    return [{ source: "/book", destination: "/#audit", permanent: false }];
+  },
   async headers() {
     return [
       {
