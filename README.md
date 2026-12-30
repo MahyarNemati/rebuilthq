@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rebuilth
 
-## Getting Started
+The website for Rebuilth, a website and app studio for law firms, contractors and the trades. Next.js, React and
+Supabase, hosted on Vercel.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs without any settings. `/book` then shows a message form in place of the calendar. Copy `.env.example`
+to `.env.local` to turn the rest on. This repository is public, so never commit a real value.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What it holds |
+| --- | --- |
+| `src/lib/industries.ts` | All copy for the six industry pages |
+| `src/lib/hours.ts` | Days, hours, notice period and days off for bookings |
+| `src/concepts/` | The six concept websites |
+| `src/apps/` | The three demo apps |
+| `src/app/(site)/` | Public pages |
+| `src/app/start/` | Landing pages for ads, hidden from search |
+| `src/app/api/` | Bookings, messages, website audit, keep alive |
+| `supabase/booking.sql` | Database for bookings and messages |
+| `src/legacy/` | The old law homepage, not part of the build |
 
-## Learn More
+## Turn on the calendar
 
-To learn more about Next.js, take a look at the following resources:
+1. Run `supabase/booking.sql` in the Supabase SQL editor. It adds a separate `rebuilth` schema and functions named
+   `rebuilth_*`. It changes nothing else and is safe to run twice.
+2. In Vercel set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `CRON_SECRET` (any long random text).
+3. Set `LEAD_NOTIFY_EMAIL`, plus `SMTP_USER` and `SMTP_PASS` or `RESEND_API_KEY`, to get an email for each booking.
+   Without them bookings are still saved, but nobody is told.
+4. Deploy. `vercel.json` calls `/api/keepalive` once a day, which writes one row so the free project is not paused.
+   Vercel runs scheduled calls on production deployments only.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before you push
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint && npx tsc --noEmit && npm run build
+```
 
-## Deploy on Vercel
+## Rules for this site
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Example businesses are invented and always labeled "Concept project".
+- No made up clients, reviews, results or numbers.
+- Visible copy uses plain sentences with no dashes.

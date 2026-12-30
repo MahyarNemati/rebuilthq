@@ -3,24 +3,29 @@
 Goal: turn "Rebuilth for Lawyers" into Rebuilth, a website and app development company, with one deep
 page per industry, working concept projects, and a calendar where prospects book a call.
 
-This branch is mid rebuild. The site does not compile until `src/app/page.tsx` and `layout.tsx` are rewritten.
+Status: the site is built and tested against a local copy of the database. What is left needs the owner's accounts.
 
-## Done
-- Next 16.5, React 19, ESLint 9 flat config. Unused bullmq, next-auth, ioredis removed. `npm audit --omit=dev` is clean.
-- Old law homepage moved to `src/legacy/` (excluded from build). Ask the owner before deleting it.
-- `src/lib/site.ts`, `src/lib/industries.ts` (all copy for six industry pages and the concept businesses).
-- `src/app/globals.css` design tokens, `src/components/site/Logo.tsx` new mark.
-- `nodemailer` installed, not used yet.
+## Left to do (needs the owner)
+1. **Supabase.** Organization "doggy", the project named after the owner's email, us-west-2. Do not touch "vytl".
+   - Check that the project is active, then look before adding anything:
+     `select schemaname, relname, n_live_tup from pg_stat_user_tables order by 1, 2;`
+     If it lists the owner's own tables, tell them what is there and ask first.
+   - Run `supabase/booking.sql` in the SQL editor. Copy the project URL and the publishable key.
+2. **Vercel.** Ask first. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `CRON_SECRET`, then `LEAD_NOTIFY_EMAIL` with
+   `SMTP_USER` and `SMTP_PASS` or `RESEND_API_KEY`. Redeploy the preview.
+3. **Test on the preview.** Book a call, check the alert email, cancel it, then delete the row:
+   `delete from rebuilth.bookings where email = '<the test email>';`
+   The cancel link in the email points at rebuilth.com, so on a preview swap in the preview address.
+   Call `/api/keepalive` with `Authorization: Bearer <CRON_SECRET>` and see `last_ping` move:
+   `select * from rebuilth.heartbeat;`
+4. **Owner answers.** Which email gets alerts, are the hours in `src/lib/hours.ts` right, are the promises in the copy
+   true (free 30 minute call, one written price before work, answer by the next business day, client owns everything),
+   and can `src/legacy/` be deleted.
+5. Merge to main and deploy only after the owner approves. The daily cron starts with the production deployment.
 
-## Problems found in the live site
-- `hello@rebuilthq.com` is shown publicly, but rebuilthq.com belongs to an unrelated chiropractic clinic. Remove every
-  use (`src/app/book/page.tsx`, `src/lib/booking.ts`, `public/llms.txt`, `public/widget.js` host). The address now comes
-  from `NEXT_PUBLIC_CONTACT_EMAIL` and is hidden when unset.
-- `/api/inquiry` answers success even when no email or webhook delivered the lead. It must report failure honestly.
-- `src/lib/auth.ts` allows everyone when `ADMIN_API_KEY` is unset. Make it fail closed.
-- Old booking code: end time can be 10:60, past slots judged in server time, two people can take one slot, claims an email
-  was sent when none was, unescaped text in the .ics file. Rewrite it.
-- Branch `claude/determined-shannon-3i3gmo` holds unmerged SMTP delivery for the form. Bring that delivery code over.
+## Left alone on purpose
+`/demo/*`, `/admin` and their API routes are the older tools. The demo pages name real businesses, so review them
+before launch. They are not linked from the new site.
 
 ## Design direction
 Swiss: pure white, black, one family (Archivo with its width axis), visible 12 column grid, left aligned, square corners.
@@ -34,7 +39,7 @@ labels, arrows in buttons, middle dots, single coloured words in headlines. No d
 
 Honesty rule: concept businesses are always labelled "Concept project". No invented clients, reviews, results or numbers.
 
-## To build
+## What was built
 1. Concept sites in `src/concepts/`, each a React component taking `name`, styled with CSS modules and container queries
    so it works in a browser frame, a phone frame and full screen. Own typeface each (next/font, `preload: false`):
    - law, Halden & Osei, Besley, pale lilac and aubergine: "What happened?" situation picker with first steps

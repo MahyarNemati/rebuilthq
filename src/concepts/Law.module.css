@@ -11,7 +11,7 @@
 .nav button:hover { text-decoration-thickness: 3px; }
 
 .hero { padding-block: 44px 56px; }
-.question { font-weight: 900; font-size: clamp(3.4rem, 14.5cqi, 11.5rem); line-height: 0.88; letter-spacing: -0.055em; margin-bottom: 36px; }
+.question { font-weight: 900; font-size: clamp(2.2rem, 15cqi, 11.5rem); line-height: 0.88; letter-spacing: -0.055em; margin-bottom: 36px; }
 .pick { display: grid; }
 .option { font-size: clamp(1.3rem, 2.5cqi, 1.9rem) !important; font-weight: 500 !important; line-height: 1.2 !important; padding: 15px 0; border-top: 1px solid #2c0f38 !important; }
 .option:hover { background: #dccfec !important; }
