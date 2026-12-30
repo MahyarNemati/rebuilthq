@@ -16,10 +16,9 @@ export default function Work() {
           {INDUSTRIES.map((i, n) => {
             const c = CONCEPTS[i.key];
             return (
-              <li key={i.key} style={{ "--row": i.color } as React.CSSProperties}>
+              <li key={i.key}>
                 <WorkShot id={i.key} eager={n === 0} />
                 <div className="work-text">
-                  <span className="chip" style={{ background: i.color }} />
                   <h2 className="t2" style={{ fontSize: "clamp(1.9rem, 2.9vw, 2.7rem)" }}>{c.name}</h2>
                   <p><strong>Concept project.</strong> {c.what}</p>
                   <p className="copy">{c.why}</p>

@@ -25,7 +25,7 @@ export default async function IndustryPage({ params }: Props) {
   if (!i) notFound();
   const concept = CONCEPTS[i.key];
   return (
-    <div data-mark={i.key}>
+    <>
       <section className="phero phero-mark">
         <div className="wrap grid12">
           <h1 className="t1 t1-page c10">{i.h1}</h1>
@@ -68,7 +68,7 @@ export default async function IndustryPage({ params }: Props) {
             <p className="small">Concept project. Press anything, it works.</p>
             <Link href="/apps" className="link">How we build apps</Link>
           </div>
-          <div className="c6 demo-phone"><PhoneFrame label={`Example app for a ${i.noun}`} industry={i.key}><AppDemo id={i.key} /></PhoneFrame></div>
+          <div className="c6 demo-phone"><PhoneFrame label={`Example app for a ${i.noun}`}><AppDemo id={i.key} /></PhoneFrame></div>
         </div>
       </section>
 
@@ -83,6 +83,6 @@ export default async function IndustryPage({ params }: Props) {
       <BookBand industry={i.key} />
       <IndustryIndex except={i.key} title="Other industries we build for" />
       <JsonLd data={[serviceLd(i.meta.title.replace(" | Rebuilth", ""), i.meta.description, `/${i.slug}`, i.name), faqLd(i.faqs), crumbsLd([i.name, `/${i.slug}`])]} />
-    </div>
+    </>
   );
 }

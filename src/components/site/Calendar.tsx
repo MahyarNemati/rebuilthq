@@ -122,7 +122,7 @@ export function Calendar({ industry, business }: { industry: string; business: s
             </tbody>
           </table>
         )}
-        <p className="small">Black outlines are open days. Times are shown in your timezone{slots && zone ? `, ${zone.split("/").pop()!.replace(/_/g, " ")}` : ""}.</p>
+        <p className="small">Shaded days are open. Times are shown in your timezone{slots && zone ? `, ${zone.split("/").pop()!.replace(/_/g, " ")}` : ""}.</p>
       </div>
 
       <div className="c5 stack">

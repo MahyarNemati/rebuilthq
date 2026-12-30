@@ -6,7 +6,6 @@ import { PhoneFrame } from "@/components/site/Frames";
 import { faqLd, JsonLd } from "@/components/site/JsonLd";
 import { Studio } from "@/components/site/Studio";
 import { FAQS } from "@/lib/faqs";
-import { byKey } from "@/lib/industries";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -44,9 +43,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band demo-band" style={{ "--mark": byKey.plumbing.color, "--on-mark": byKey.plumbing.on } as React.CSSProperties}>
+      <section className="band demo-band">
         <div className="wrap grid12 demo-grid">
-          <div className="c6 demo-phone"><PhoneFrame label="Example job app" industry="plumbing"><AppDemo id="plumbing" /></PhoneFrame></div>
+          <div className="c6 demo-phone"><PhoneFrame label="Example job app"><AppDemo id="plumbing" /></PhoneFrame></div>
           <div className="c6 demo-text">
             <h2 className="t2">Run a plumber&apos;s Tuesday</h2>
             <p className="lead">Open a job, tell the customer you&apos;re coming, tick off the work and take the payment before you leave the driveway.</p>

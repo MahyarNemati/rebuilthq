@@ -3,7 +3,7 @@ import { AppDemo } from "@/apps";
 import { BookBand, Faq, PageHero } from "@/components/site/Blocks";
 import { PhoneFrame } from "@/components/site/Frames";
 import { crumbsLd, faqLd, JsonLd, serviceLd } from "@/components/site/JsonLd";
-import { byKey, type IndustryKey } from "@/lib/industries";
+import type { IndustryKey } from "@/lib/industries";
 import { pageMeta } from "@/lib/seo";
 
 const DESC = "Mobile and web apps for contractors, trades and law firms: crew job apps, client portals and approvals. Try three working examples in your browser.";
@@ -34,9 +34,9 @@ export default function Apps() {
         <Link href="/book" className="btn">Book a call</Link>
       </PageHero>
       {DEMOS.map((d, n) => (
-        <section key={d.id} className="band demo-band" style={{ "--mark": byKey[d.id].color, "--on-mark": byKey[d.id].on } as React.CSSProperties}>
+        <section key={d.id} className="band demo-band">
           <div className="wrap grid12 demo-grid">
-            <div className="c6 demo-phone" style={n % 2 ? { order: 2 } : undefined}><PhoneFrame label={d.title} industry={d.id}><AppDemo id={d.id} /></PhoneFrame></div>
+            <div className="c6 demo-phone" style={n % 2 ? { order: 2 } : undefined}><PhoneFrame label={d.title}><AppDemo id={d.id} /></PhoneFrame></div>
             <div className="c6 demo-text">
               <h2 className="t2">{d.title}</h2>
               <p className="lead">{d.body}</p>

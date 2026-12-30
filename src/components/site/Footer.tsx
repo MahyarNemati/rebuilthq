@@ -8,12 +8,12 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap grid12 foot-grid">
         <div className="foot-key">
-          <p className="t3">Why the colors?</p>
-          <p>Before anyone digs, utility crews spray the ground so nobody hits a line. Red is power, blue is water, yellow is gas, pink is a survey, green is drains, orange is communications. We use the same code, plus purple, the color universities give to law.</p>
+          <p className="t3">{SITE.tagline}.</p>
+          <p>Written, designed and built for you. You own the domain, the site and every inquiry.</p>
         </div>
         <nav aria-label="Industries">
           <p className="foot-title">Industries</p>
-          <ul>{INDUSTRIES.map((i) => <li key={i.key}><Link href={`/${i.slug}`}><span className="chip" style={{ background: i.color }} />{i.name}</Link></li>)}</ul>
+          <ul>{INDUSTRIES.map((i) => <li key={i.key}><Link href={`/${i.slug}`}>{i.name}</Link></li>)}</ul>
         </nav>
         <nav aria-label="Rebuilth">
           <p className="foot-title">Rebuilth</p>

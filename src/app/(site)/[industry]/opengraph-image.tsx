@@ -8,5 +8,5 @@ export const generateStaticParams = () => INDUSTRIES.map((i) => ({ industry: i.s
 
 export default async function Image({ params }: { params: Promise<{ industry: string }> }) {
   const i = bySlug((await params).industry) ?? INDUSTRIES[0];
-  return shareImage(i.h1, i.color, i.on);
+  return shareImage(i.h1);
 }

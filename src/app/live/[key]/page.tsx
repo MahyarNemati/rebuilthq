@@ -22,7 +22,7 @@ export default async function Live({ params, searchParams }: Props) {
   const given = (await searchParams).name;
   const name = (Array.isArray(given) ? given[0] : given ?? "").trim().slice(0, 40);
   return (
-    <div data-mark={id}>
+    <>
       <div className="live-bar">
         <div className="wrap">
           <div className="live-id"><Link href="/" aria-label="Rebuilth, home"><LogoMark className="logo-mark" /></Link><p><strong>Concept project.</strong> <span>{name ? "An example with a name you typed. " : "Press anything, it works. "}</span><Link href={`/${byKey[id].slug}`} className="under-link">Back to Rebuilth</Link></p></div>
@@ -30,6 +30,6 @@ export default async function Live({ params, searchParams }: Props) {
         </div>
       </div>
       <main><Concept id={id} name={name || CONCEPTS[id].name} full /></main>
-    </div>
+    </>
   );
 }

@@ -11,9 +11,6 @@ export type Industry = {
   tab: string;         // Law
   noun: string;        // law firm
   line: string;        // one line for the industry index
-  color: string;
-  on: string;
-  colorName: string;
   meta: { title: string; description: string };
   h1: string;
   sub: string;
@@ -33,7 +30,6 @@ export const INDUSTRIES: Industry[] = [
     tab: "Law",
     noun: "law firm",
     line: "Pages that answer a frightened person's first question.",
-    color: "#6b2fa0", on: "#ffffff", colorName: "Purple",
     meta: {
       title: "Law Firm Website Design for Attorneys | Rebuilth",
       description: "Law firm websites written, designed and launched for you, with a page for each practice area, client intake and attorney advertising rules in mind. See a live example.",
@@ -89,7 +85,6 @@ export const INDUSTRIES: Industry[] = [
     tab: "Renovation",
     noun: "renovation company",
     line: "Let homeowners picture the job and the price before the site visit.",
-    color: "#ff6aa7", on: "#000000", colorName: "Pink",
     meta: {
       title: "Website Design for Renovation and Remodeling Contractors | Rebuilth",
       description: "Websites for renovation contractors with project galleries, budget estimators and a client app for approvals. Try a live kitchen planner built for a renovation company.",
@@ -144,7 +139,6 @@ export const INDUSTRIES: Industry[] = [
     tab: "Plumbing",
     noun: "plumbing company",
     line: "Water is on the floor. Your number has to be on the screen.",
-    color: "#0052cc", on: "#ffffff", colorName: "Blue",
     meta: {
       title: "Plumber Website Design That Gets the Call | Rebuilth",
       description: "Websites for plumbers with tap to call on every page, a page for each job, online booking and an app for your crew. Try a live plumbing website example.",
@@ -199,7 +193,6 @@ export const INDUSTRIES: Industry[] = [
     tab: "Electrical",
     noun: "electrical company",
     line: "Explain the panel upgrade before you have to on the driveway.",
-    color: "#e0002a", on: "#ffffff", colorName: "Red",
     meta: {
       title: "Electrician Website Design for Contractors | Rebuilth",
       description: "Websites for electricians that explain panel upgrades, EV chargers and service calls, show your license and bring in planned work. Try a live load calculator.",
@@ -254,7 +247,6 @@ export const INDUSTRIES: Industry[] = [
     tab: "HVAC",
     noun: "heating and cooling company",
     line: "Busy in July, quiet in October. The site should work in both.",
-    color: "#ffc400", on: "#000000", colorName: "Yellow",
     meta: {
       title: "HVAC Website Design for Heating and Cooling Companies | Rebuilth",
       description: "HVAC websites that handle the summer rush and fill the quiet months, with service pages, maintenance plans and online booking. Try a live example.",
@@ -309,7 +301,6 @@ export const INDUSTRIES: Industry[] = [
     tab: "Landscaping",
     noun: "landscaping company",
     line: "Show the garden in October, not only in June.",
-    color: "#00803c", on: "#ffffff", colorName: "Green",
     meta: {
       title: "Landscaping Website Design for Design and Build Firms | Rebuilth",
       description: "Websites for landscapers and garden designers that show projects through the seasons, separate design from maintenance and book spring early. Try a live example.",

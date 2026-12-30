@@ -35,7 +35,7 @@ export function Header() {
       {open && (
         <nav id="menu" className="menu" aria-label="Menu">
           {NAV.map((n) => <Link key={n.href} href={n.href} className="menu-big" onClick={() => setOpenOn(null)}>{n.label}</Link>)}
-          <ul>{INDUSTRIES.map((i) => <li key={i.key}><Link href={`/${i.slug}`} onClick={() => setOpenOn(null)}><span className="chip" style={{ background: i.color }} />{i.name}</Link></li>)}</ul>
+          <ul>{INDUSTRIES.map((i) => <li key={i.key}><Link href={`/${i.slug}`} onClick={() => setOpenOn(null)}>{i.name}</Link></li>)}</ul>
           <Link href="/book" className="btn" onClick={() => setOpenOn(null)}>Book a call</Link>
         </nav>
       )}

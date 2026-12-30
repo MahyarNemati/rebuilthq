@@ -42,8 +42,8 @@ export function IndustryIndex({ except, title, intro }: { except?: IndustryKey; 
         <ul className="index">
           {INDUSTRIES.filter((i) => i.key !== except).map((i) => (
             <li key={i.key}>
-              <Link href={`/${i.slug}`} style={{ "--row": i.color, "--on-row": i.on } as React.CSSProperties}>
-                <span className="index-flag" /><span className="index-name">{i.name}</span><span className="index-line">{i.line}</span>
+              <Link href={`/${i.slug}`}>
+                <span className="index-name">{i.name}</span><span className="index-line">{i.line}</span>
               </Link>
             </li>
           ))}

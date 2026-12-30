@@ -11,10 +11,10 @@ export default async function Audit({ searchParams }: { searchParams: Promise<Re
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   const url = one(q.url).slice(0, 300), industry = one(q.industry) in byKey ? (one(q.industry) as IndustryKey) : "other";
   return (
-    <div {...(industry !== "other" ? { "data-mark": industry } : {})}>
+    <>
       <PageHero title="Free website audit" lead="About thirty checks on your homepage, chosen for your industry. A high score is hard to get on purpose." />
       <section className="wrap" style={{ paddingBottom: 128 }}><AuditTool key={`${url}${industry}`} startUrl={url} startIndustry={industry} /></section>
       <JsonLd data={[crumbsLd(["Free audit", "/audit"])]} />
-    </div>
+    </>
   );
 }

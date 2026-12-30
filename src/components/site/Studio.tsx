@@ -27,7 +27,7 @@ export function Studio() {
   }, []);
 
   return (
-    <div data-mark={key}>
+    <div>
       <div className={s.controls}>
         <div className={s.nameBox}>
           <label htmlFor={id}>Your business name</label>
@@ -37,7 +37,7 @@ export function Studio() {
           <legend>What you do</legend>
           <div>
             {INDUSTRIES.map((i) => (
-              <label key={i.key} style={{ "--c": i.color, "--on": i.on } as React.CSSProperties} onPointerEnter={() => loadConcept(i.key)}>
+              <label key={i.key} onPointerEnter={() => loadConcept(i.key)}>
                 <input type="radio" name={`${id}t`} checked={key === i.key} onChange={() => { setKey(i.key); setChanged((n) => n + 1); }} />
                 <span>{i.tab}</span>
               </label>
@@ -48,7 +48,7 @@ export function Studio() {
 
       <div className={s.stage}>
         <BrowserFrame address={site} label={label} className={s.wide}><Concept key={key} id={key} name={shown} /></BrowserFrame>
-        <PhoneFrame label={`${label}, on a phone`} industry={key} scroll className={s.phone}><Concept key={key} id={key} name={shown} /></PhoneFrame>
+        <PhoneFrame label={`${label}, on a phone`} scroll className={s.phone}><Concept key={key} id={key} name={shown} /></PhoneFrame>
         {changed > 0 && <span key={changed} className={s.wipe} aria-hidden="true" />}
       </div>
       <div className={s.caption}>

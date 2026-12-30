@@ -15,12 +15,12 @@ export default async function Book({ searchParams }: { searchParams: Promise<Rec
   const industry = one(q.industry) in byKey ? one(q.industry) : "", business = one(q.business).slice(0, 40);
   const ready = storeReady();
   return (
-    <div {...(industry ? { "data-mark": industry } : {})}>
+    <>
       <PageHero title={ready ? "Book a call" : "Start a project"} lead={ready ? "Thirty minutes on the phone, free. Tell us what you do and what's not working. We'll tell you what we'd build and what we'd leave alone." : "Tell us what you do and how to reach you. We'll answer by the next business day with a time for a call."} />
       <section className="wrap" style={{ paddingBottom: 128 }}>
         {ready ? <Calendar industry={industry} business={business} /> : <div className="grid12"><div className="c7"><LeadForm source="Project form" industry={industry} business={business} button="Send my project" /></div></div>}
       </section>
       <JsonLd data={[crumbsLd(["Book a call", "/book"])]} />
-    </div>
+    </>
   );
 }
