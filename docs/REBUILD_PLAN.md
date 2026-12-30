@@ -18,9 +18,10 @@ Status: the site is built and tested against a local copy of the database. What 
    The cancel link in the email points at rebuilth.com, so on a preview swap in the preview address.
    Call `/api/keepalive` with `Authorization: Bearer <CRON_SECRET>` and see `last_ping` move:
    `select * from rebuilth.heartbeat;`
-4. **Owner answers.** Which email gets alerts, are the hours in `src/lib/hours.ts` right, are the promises in the copy
-   true (free 30 minute call, one written price before work, answer by the next business day, client owns everything),
-   and can `src/legacy/` be deleted.
+4. **Owner answers.** Confirmed: the hours in `src/lib/hours.ts`, and alerts go to the owner's Claude account email (never
+   write the address here, the repository is public). Still open: are the promises in the copy true (free 30 minute
+   call, one written price before work, answer by the next business day, client owns everything), can `src/legacy/` be
+   deleted, and should the old `/demo` pages stay up.
 5. Merge to main and deploy only after the owner approves. The daily cron starts with the production deployment.
 
 ## Left alone on purpose
