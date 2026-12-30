@@ -96,7 +96,7 @@ export default function Law({ name, full }: ConceptProps) {
         <section className={s.contact} data-sec="contact">
           <Head full={full} level={2} className={s.h2}>Tell us in a sentence.</Head>
           {sent ? (
-            <p className={s.sent} role="status">On a real site, this would now be on the lawyer&apos;s phone. This is a concept project, so nothing was sent.</p>
+            <p className={s.sent} role="status">On a real site, this would now be on the lawyer&apos;s phone. This is a demo, so nothing was sent.</p>
           ) : (
             <form className={s.form} onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
               <label>What happened<input key={open} defaultValue={`${SITUATIONS[open].q}.`} autoComplete="off" /></label>

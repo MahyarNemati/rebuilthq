@@ -15,7 +15,7 @@
 - [Apps](https://rebuilth.com/apps): crew job apps, client portals, approvals and site diaries
 
 ## Examples
-- [Concept projects](https://rebuilth.com/work): six working example websites. The businesses are invented and labeled as concept projects. They are not clients.
+- [Concept projects](https://rebuilth.com/work): six working example websites. Rebuilth designed and built them as concept projects, not client work.
 
 ## Getting started
 - [Book a free thirty minute call](https://rebuilth.com/book)

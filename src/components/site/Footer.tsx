@@ -26,7 +26,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="wrap foot-word" aria-hidden="true"><LogoMark /><span>Rebuilth</span></div>
-      <p className="wrap small foot-end">© {new Date().getFullYear()} Rebuilth. The businesses in our examples are invented.</p>
+      <p className="wrap small foot-end">© {new Date().getFullYear()} Rebuilth.</p>
     </footer>
   );
 }

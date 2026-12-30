@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { key } = await params;
   if (!(key in byKey)) return {};
   const c = CONCEPTS[key as IndustryKey];
-  return pageMeta(`Concept Project: ${c.name} | Rebuilth`, `${c.what} An invented business, made to show how we work.`, `/live/${key}`, false);
+  return pageMeta(`Concept Project: ${c.name} | Rebuilth`, `${c.what}`, `/live/${key}`, false);
 }
 
 export default async function Live({ params, searchParams }: Props) {
@@ -25,7 +25,7 @@ export default async function Live({ params, searchParams }: Props) {
     <div data-mark={id}>
       <div className="live-bar">
         <div className="wrap">
-          <div className="live-id"><Link href="/" aria-label="Rebuilth, home"><LogoMark className="logo-mark" /></Link><p><strong>Concept project.</strong> <span>{name ? "An example with a name you typed. " : "This business is invented. "}</span><Link href={`/${byKey[id].slug}`} className="under-link">Back to Rebuilth</Link></p></div>
+          <div className="live-id"><Link href="/" aria-label="Rebuilth, home"><LogoMark className="logo-mark" /></Link><p><strong>Concept project.</strong> <span>{name ? "An example with a name you typed. " : "Press anything, it works. "}</span><Link href={`/${byKey[id].slug}`} className="under-link">Back to Rebuilth</Link></p></div>
           <Link href={`/book?industry=${id}${name ? `&business=${encodeURIComponent(name)}` : ""}`} className="btn btn-small">Book a call</Link>
         </div>
       </div>

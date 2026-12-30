@@ -173,7 +173,7 @@ export default function Renovation({ name, full }: ConceptProps) {
             <p>This kitchen, installed</p>
             <p className={s.range}>{money(low)} <span>to</span> {money(high)}</p>
             {sent
-              ? <p className={s.note}>The renovator would now have your drawing and this range. This is a concept project, so nothing was sent.</p>
+              ? <p className={s.note}>The renovator would now have your drawing and this range. This is a demo, so nothing was sent.</p>
               : <button className={s.solid} onClick={() => setSent(true)}>Send this kitchen to {name.length > 22 ? "us" : name}</button>}
           </div>
         </div>

@@ -123,7 +123,7 @@ export default function Electrical({ name, full }: ConceptProps) {
         </section>
         <section className={s.visit} data-sec="visit">
           <Head full={full} level={2} className={s.h2}>Bring us the number: {load} amps.</Head>
-          {sent ? <p role="status">The electrician would now see which circuits you switched on. This is a concept project, so nothing was sent.</p>
+          {sent ? <p role="status">The electrician would now see which circuits you switched on. This is a demo, so nothing was sent.</p>
             : <button className={s.dark} onClick={() => setSent(true)}>Book a load check</button>}
         </section>
         <footer className={s.foot}><p>{name}. Panels, chargers and older homes.</p><p>This is an estimate to help you ask the right question, not a code calculation.</p></footer>

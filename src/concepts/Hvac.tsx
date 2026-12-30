@@ -83,7 +83,7 @@ export default function Hvac({ name, full }: ConceptProps) {
             <p className={s.body}>{m.body}</p>
             <div className={s.offer}>
               <p className={s.offerName}>{m.offer}</p><p>{m.price}</p>
-              {slot ? <p className={s.done} role="status">{slot} is held for you. This is a concept project, so no one is really on the way.</p>
+              {slot ? <p className={s.done} role="status">{slot} is held for you. This is a demo, so no one is really on the way.</p>
                 : <div className={s.slots}>{m.slots.map((t) => <button key={t} onClick={() => setSlot(t)}>{t}</button>)}</div>}
             </div>
           </div>

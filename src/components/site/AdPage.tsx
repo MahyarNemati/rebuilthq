@@ -12,7 +12,7 @@ export function AdPage({ h1, sub, points, industry, source }: { h1: string; sub:
       </div></section>
       <section className="band"><div className="wrap grid12" style={{ rowGap: 28 }}>
         <div className="c8"><WorkShot id={industry ?? "electrical"} /></div>
-        <div className="c4 stack"><h2 className="t2" style={{ fontSize: "clamp(1.9rem, 3vw, 2.8rem)" }}>Try one before you decide</h2><p className="copy">This is a concept project for a business we invented. The website works, so open it and press things.</p><div className="row"><Link className="btn" href={`/live/${industry ?? "electrical"}`}>Open the example</Link></div><p className="copy">Rather choose a time yourself? <Link className="link" href={`/book${industry ? `?industry=${industry}` : ""}`}>Book a call</Link></p></div>
+        <div className="c4 stack"><h2 className="t2" style={{ fontSize: "clamp(1.9rem, 3vw, 2.8rem)" }}>Try one before you decide</h2><p className="copy">This concept project works like the finished thing. Open it and press the buttons.</p><div className="row"><Link className="btn" href={`/live/${industry ?? "electrical"}`}>Open the example</Link></div><p className="copy">Rather choose a time yourself? <Link className="link" href={`/book${industry ? `?industry=${industry}` : ""}`}>Book a call</Link></p></div>
       </div></section>
     </div>
   );

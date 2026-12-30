@@ -38,7 +38,7 @@ export default async function IndustryPage({ params }: Props) {
         <div className="wrap">
           <div className="grid12 sec-head"><h2 className="t2 c7">{i.feature.title}</h2><p className="copy c5">{i.feature.body}</p></div>
           <ConceptFrame industry={i.key} name={concept.name} address={concept.domain} />
-          <div className="under"><p><strong>Concept project.</strong> {concept.name} is an invented business.</p><Link className="link" href={`/live/${i.key}`}>Open it full screen</Link></div>
+          <div className="under"><p><strong>Concept project.</strong> {concept.name}</p><Link className="link" href={`/live/${i.key}`}>Open it full screen</Link></div>
         </div>
       </section>
 
@@ -65,7 +65,7 @@ export default async function IndustryPage({ params }: Props) {
             <h2 className="t2">{i.app.title}</h2>
             <p className="copy">{i.app.body}</p>
             <ul className="plain-list" style={{ maxWidth: "34em" }}>{i.app.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            <p className="small">Concept project. The app works, the names and numbers in it are made up.</p>
+            <p className="small">Concept project. Press anything, it works.</p>
             <Link href="/apps" className="link">How we build apps</Link>
           </div>
           <div className="c6 demo-phone"><PhoneFrame label={`Example app for a ${i.noun}`} industry={i.key}><AppDemo id={i.key} /></PhoneFrame></div>

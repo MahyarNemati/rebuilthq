@@ -41,7 +41,7 @@ export default function Apps() {
               <h2 className="t2">{d.title}</h2>
               <p className="lead">{d.body}</p>
               <div style={{ width: "100%" }}><p style={{ fontWeight: 700, marginBottom: 8 }}>Try this</p><ul className="plain-list">{d.tryIt.map((t) => <li key={t}>{t}</li>)}</ul></div>
-              <p><strong>Concept project.</strong> The people and prices are made up.</p>
+              <p><strong>Concept project.</strong> Press anything, it works.</p>
             </div>
           </div>
         </section>

@@ -50,7 +50,7 @@ export default function Home() {
           <div className="c6 demo-text">
             <h2 className="t2">Run a plumber&apos;s Tuesday</h2>
             <p className="lead">Open a job, tell the customer you&apos;re coming, tick off the work and take the payment before you leave the driveway.</p>
-            <p><strong>Concept project.</strong> The names, addresses and prices are made up. The app works.</p>
+            <p><strong>Concept project.</strong> Press anything, it works.</p>
           </div>
         </div>
       </section>

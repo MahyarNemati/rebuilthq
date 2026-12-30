@@ -84,7 +84,7 @@ export default function Plumbing({ name, full }: ConceptProps) {
             <p>{f.why}</p>
             <p className={s.price}>From ${f.price}, visit included</p>
             {time ? (
-              <p className={s.done}>{time} is yours. On a real site the van would now have your address. This is a concept, so nothing was booked.</p>
+              <p className={s.done}>{time} is yours. On a real site the van would now have your address. This is a demo, so nothing was booked.</p>
             ) : (
               <>
                 <p className={s.pickTime}>{f.urgent ? "Water on the floor? Call. If it can wait, pick a time." : "This one can wait. Pick a time."}</p>

@@ -104,7 +104,7 @@ export default function Landscaping({ name, full }: ConceptProps) {
         </section>
         <section className={s.spring} data-sec="spring">
           <Head full={full} level={2} className={s.h2}>The spring list opens in January.</Head>
-          {sent ? <p role="status">You would now have a place in line and a call to look forward to. This is a concept project, so nothing was sent.</p>
+          {sent ? <p role="status">You would now have a place in line and a call to look forward to. This is a demo, so nothing was sent.</p>
             : <><p>We plant twelve gardens each spring, in the order people write to us.</p><button className={s.solid} onClick={() => setSent(true)}>Put my garden on the list</button></>}
         </section>
         <footer className={s.foot}><p>{name}. Garden design and planting.</p></footer>

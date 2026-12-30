@@ -67,7 +67,7 @@ export const INDUSTRIES: Industry[] = [
     },
     feature: {
       title: "Try it: tell the firm what happened",
-      body: "This fictional firm opens with a question instead of a slogan. Choose a situation and the page answers with first steps, what to bring and how fees work.",
+      body: "This firm opens with a question instead of a slogan. Choose a situation and the page answers with first steps, what to bring and how fees work.",
     },
     app: {
       title: "A client portal that cuts down the “any news?” calls",
@@ -123,7 +123,7 @@ export const INDUSTRIES: Industry[] = [
     },
     feature: {
       title: "Try it: choose a kitchen, watch the budget move",
-      body: "This fictional renovator lets visitors pick cabinets, counters and tile on a drawing of the room. The estimate changes as they go, and the choices arrive with the inquiry.",
+      body: "This renovator lets visitors pick cabinets, counters and tile on a drawing of the room. The estimate changes as they go, and the choices arrive with the inquiry.",
     },
     app: {
       title: "A site diary your clients can open on their phone",
@@ -178,7 +178,7 @@ export const INDUSTRIES: Industry[] = [
     },
     feature: {
       title: "Try it: point to the problem",
-      body: "This fictional plumber shows a house with the walls off. Press any fixture to trace its pipe, see what to shut off and get a starting price and a time.",
+      body: "This plumber shows a house with the walls off. Press any fixture to trace its pipe, see what to shut off and get a starting price and a time.",
     },
     app: {
       title: "The day's jobs on your crew's phones",
@@ -233,7 +233,7 @@ export const INDUSTRIES: Industry[] = [
     },
     feature: {
       title: "Try it: switch on the house",
-      body: "This fictional electrician put a breaker panel on the homepage. Turn circuits on, watch the house light up and see when 100 amps stops being enough.",
+      body: "This electrician put a breaker panel on the homepage. Turn circuits on, watch the house light up and see when 100 amps stops being enough.",
     },
     app: {
       title: "Permits, photos and panel labels in one app",
@@ -288,7 +288,7 @@ export const INDUSTRIES: Industry[] = [
     },
     feature: {
       title: "Try it: turn the thermostat",
-      body: "This fictional company's homepage responds to the temperature. Turn the dial and the page changes from furnace repair to tune ups to air conditioning, with times to book.",
+      body: "This company's homepage responds to the temperature. Turn the dial and the page changes from furnace repair to tune ups to air conditioning, with times to book.",
     },
     app: {
       title: "Maintenance plans that renew themselves",
@@ -343,7 +343,7 @@ export const INDUSTRIES: Industry[] = [
     },
     feature: {
       title: "Try it: move through the year",
-      body: "This fictional garden designer shows a planting plan that changes with the seasons. Pick a season to see what flowers, what turns and what holds up in winter.",
+      body: "This garden designer shows a planting plan that changes with the seasons. Pick a season to see what flowers, what turns and what holds up in winter.",
     },
     app: {
       title: "Routes and visits without the whiteboard",

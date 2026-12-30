@@ -52,7 +52,7 @@ export function Studio() {
         {changed > 0 && <span key={changed} className={s.wipe} aria-hidden="true" />}
       </div>
       <div className={s.caption}>
-        <p><strong>Concept project.</strong> {typed ? "A working example with your name on it. Press anything." : `${CONCEPTS[key].name} is an invented business. Press anything, it works.`}</p>
+        <p><strong>Concept project.</strong> {typed ? "A working example with your name on it. Press anything." : `${CONCEPTS[key].name}. Press anything, it works.`}</p>
         <p className={s.links}>
           <Link className="link" href={`/live/${key}${typed ? `?name=${encodeURIComponent(typed)}` : ""}`}>Open it full screen</Link>
           <Link className="link" href={`/book?industry=${key}${typed ? `&business=${encodeURIComponent(typed)}` : ""}`}>Book a call about yours</Link>

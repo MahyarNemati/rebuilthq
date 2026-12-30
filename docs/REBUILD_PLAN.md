@@ -38,7 +38,8 @@ Signature: in the hero, type a business name and pick a trade, and a live concep
 Everything else stays quiet. Avoid: dark hero with lime button, stock photos, card grids, eyebrow labels, all caps
 labels, arrows in buttons, middle dots, single coloured words in headlines. No dashes or hyphens in visible copy.
 
-Honesty rule: concept businesses are always labelled "Concept project". No invented clients, reviews, results or numbers.
+Honesty rule: each concept carries one short "Concept project" label. The owner does not want the copy to dwell on
+the businesses being invented, so do not add "invented", "fictional" or "made up". Never call them clients. No invented clients, reviews, results or numbers.
 
 ## What was built
 1. Concept sites in `src/concepts/`, each a React component taking `name`, styled with CSS modules and container queries

@@ -10,7 +10,7 @@ export const metadata = pageMeta("Example Websites for Law Firms, Contractors an
 export default function Work() {
   return (
     <>
-      <PageHero title="Six businesses that don't exist, with websites that do." lead="We made these to show how we think. Every business here is invented and labeled as a concept project. Every website works, so open one and use it." />
+      <PageHero title="Six industries, six websites. Open one and use it." lead="Each one is a concept project, designed and built the way we'd build yours. Everything works, so press the buttons." />
       <section className="wrap">
         <ul className="work">
           {INDUSTRIES.map((i, n) => {
