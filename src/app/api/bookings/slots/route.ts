@@ -1,27 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAvailableSlots } from "@/lib/booking";
-import { rateLimit, getClientIp } from "@/lib/rate-limit";
-import { rateLimitedResponse } from "@/lib/auth";
+import { openSlots, bookingWindow } from "@/lib/hours";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { busyTimes, storeReady } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
+  if (!rateLimit(`slots:${getClientIp(req)}`, 40, 60_000).allowed) {
+    return NextResponse.json({ error: "Too many requests. Wait a minute and try again." }, { status: 429 });
+  }
+  if (!storeReady()) return NextResponse.json({ error: "The calendar is not available." }, { status: 503 });
   try {
-    const ip = getClientIp(req);
-    const { allowed } = rateLimit(`slots:${ip}`, 30, 60_000);
-    if (!allowed) return rateLimitedResponse();
-
-    const startDate = req.nextUrl.searchParams.get("start");
-    const days = parseInt(req.nextUrl.searchParams.get("days") || "14", 10);
-
-    // Default to tomorrow if no start date
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const start = startDate || tomorrow.toISOString().split("T")[0];
-
-    const slots = await getAvailableSlots(start, Math.min(days, 30));
-
-    return NextResponse.json({ success: true, slots });
+    const now = Date.now();
+    const { from, to } = bookingWindow(now);
+    return NextResponse.json({ slots: openSlots(now, await busyTimes(from, to)) }, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
-    console.error("Slots error:", err instanceof Error ? err.message : "Unknown");
-    return NextResponse.json({ error: "Failed to load availability" }, { status: 500 });
+    console.error("[slots]", err instanceof Error ? err.message : "unknown error");
+    return NextResponse.json({ error: "The calendar is not available." }, { status: 503 });
   }
 }

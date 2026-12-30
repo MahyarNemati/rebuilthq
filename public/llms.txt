@@ -1,21 +1,22 @@
-# Rebuilth for Lawyers
+# Rebuilth
 
-> Rebuilth for Lawyers builds professional websites for attorneys and law firms in every practice area, especially firms that have no website or an outdated one. We write, design and launch the site, then set up the firm's Google Business Profile, legal directory listings and AI search presence so new clients can find them. Pages in Spanish, Portuguese, Chinese, Tagalog and other languages are available.
+> Rebuilth designs and builds websites and apps for law firms, renovation contractors, plumbers, electricians, heating and cooling companies and landscapers. We write, design and launch the site, set up the Google Business Profile and connect tracking for calls and forms. Clients own the domain, the site and every inquiry.
 
-## What's included
-- A custom law firm website with practice area pages, attorney profiles and contact forms
-- All writing done for the attorney after a one hour interview; the attorney approves everything
-- Domain registration or connection, hosting, security and updates
-- Google Business Profile setup
-- Consistent listings on Avvo, Justia, Bing Places, Apple Maps and Yelp
-- Structured data and AI search readiness for ChatGPT, Perplexity, Gemini and Google AI Overviews
-- Calls, forms and messages routed to the attorney's phone and email
-- Ongoing care and edits
+## Industries
+- [Law firm websites](https://rebuilth.com/law-firm-websites)
+- [Renovation contractor websites](https://rebuilth.com/renovation-contractor-websites)
+- [Plumber websites](https://rebuilth.com/plumber-websites)
+- [Electrician websites](https://rebuilth.com/electrician-websites)
+- [HVAC websites](https://rebuilth.com/hvac-websites)
+- [Landscaping websites](https://rebuilth.com/landscaping-websites)
 
-## Who we work with
-Solo attorneys and law firms in personal injury, criminal defense, family law, immigration, estate planning, business law, employment, real estate, bankruptcy and workers' compensation.
+## Services
+- [Websites](https://rebuilth.com/websites): writing, design, development, a page per service, Google Business Profile, ad landing pages
+- [Apps](https://rebuilth.com/apps): crew job apps, client portals, approvals and site diaries
+
+## Examples
+- [Concept projects](https://rebuilth.com/work): six working example websites. The businesses are invented and labeled as concept projects. They are not clients.
 
 ## Getting started
-- Free website audit: https://rebuilth.com/#audit
-- Free consultation: https://rebuilth.com/#consult
-- Email: hello@rebuilthq.com
+- [Book a free thirty minute call](https://rebuilth.com/book)
+- [Free website audit](https://rebuilth.com/audit)

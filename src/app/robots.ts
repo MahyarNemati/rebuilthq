@@ -1,14 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
-// Explicitly welcome search and AI crawlers — we want to be cited.
+// Search engines and AI assistants are welcome. /live and /start stay crawlable on purpose:
+// they carry a noindex tag, which a crawler can only obey if it is allowed to read the page.
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/demo/"] },
-      { userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended", "Bingbot"], allow: "/", disallow: ["/api/", "/admin"] },
-    ],
-    sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
-  };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/demo/"] }], sitemap: `${SITE.url}/sitemap.xml` };
 }

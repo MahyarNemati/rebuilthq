@@ -1,106 +1,43 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { attributionLines, industryName, LeadSchema } from "@/lib/forms";
+import { alertOwner, delivered } from "@/lib/mail";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { SITE } from "@/lib/site";
+import { createLead, storeReady } from "@/lib/store";
 
-// Lead capture for the free consultation form.
-//
-// Delivery (configure any of these in Vercel → Settings → Environment Variables):
-//   RESEND_API_KEY + LEAD_NOTIFY_EMAIL (+ optional LEAD_FROM_EMAIL) → email via Resend
-//   LEAD_WEBHOOK_URL (or SLACK_WEBHOOK_URL) → Slack / Zapier / Make / Google Sheets webhook
-// Every lead is also written to the Vercel function logs as a fallback.
+export const runtime = "nodejs";
+export const maxDuration = 30;
 
-const InquirySchema = z.object({
-  name: z.string().trim().min(1).max(200),
-  firm: z.string().trim().min(1).max(200),
-  email: z.string().trim().email().max(254),
-  phone: z.string().trim().max(40).optional().default(""),
-  city: z.string().trim().min(1).max(120),
-  website: z.string().trim().max(300).optional().default(""),
-  practiceArea: z.string().trim().min(1).max(80),
-  hasWebsite: z.enum(["none", "outdated", "ok"]).optional().default("none"),
-  languages: z.array(z.string().max(40)).max(12).optional().default([]),
-  message: z.string().trim().max(2000).optional().default(""),
-  hp: z.string().optional().default(""),
-});
-
-type Inquiry = z.infer<typeof InquirySchema>;
-
-function escapeHtml(s: string) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
-}
-
-function summary(l: Inquiry) {
-  return [
-    `New consultation request — ${l.firm}`,
-    `Current website: ${{ none: "No website yet", outdated: "Has one, needs work", ok: "Has one, happy with it" }[l.hasWebsite]}`,
-    `Name: ${l.name}`,
-    `Email: ${l.email}`,
-    `Phone: ${l.phone || "—"}`,
-    `Practice: ${l.practiceArea}`,
-    `City: ${l.city}`,
-    `Languages: ${l.languages.length ? l.languages.join(", ") : "—"}`,
-    `Website: ${l.website || "—"}`,
-    `Notes: ${l.message || "—"}`,
-  ].join("\n");
-}
-
-async function sendEmail(l: Inquiry) {
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.LEAD_NOTIFY_EMAIL;
-  if (!key || !to) return false;
-  const from = process.env.LEAD_FROM_EMAIL || "Rebuilth Leads <onboarding@resend.dev>";
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to: to.split(",").map((s) => s.trim()),
-      reply_to: l.email,
-      subject: `New consultation request: ${l.firm} (${l.practiceArea}, ${l.city})`,
-      html: `<pre style="font:14px/1.6 ui-monospace,monospace">${escapeHtml(summary(l))}</pre>`,
-      text: summary(l),
-    }),
-  });
-  if (!res.ok) throw new Error(`Resend ${res.status}`);
-  return true;
-}
-
-async function sendWebhook(l: Inquiry) {
-  const url = process.env.LEAD_WEBHOOK_URL || process.env.SLACK_WEBHOOK_URL;
-  if (!url) return false;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text: summary(l), ...l, hp: undefined, submittedAt: new Date().toISOString() }),
-  });
-  if (!res.ok) throw new Error(`Webhook ${res.status}`);
-  return true;
-}
-
+// Answers ok only when the message was stored or delivered somewhere a person will see it.
 export async function POST(req: NextRequest) {
-  const ip = getClientIp(req);
-  const { allowed } = rateLimit(`inquiry:${ip}`, 5, 60_000);
-  if (!allowed) {
-    return NextResponse.json({ success: false, error: "Too many requests" }, { status: 429 });
+  if (!rateLimit(`inquiry:${getClientIp(req)}`, 5, 60_000).allowed) {
+    return NextResponse.json({ error: "Too many tries. Wait a minute, then send it again." }, { status: 429 });
   }
-
-  let lead: Inquiry;
-  try {
-    lead = InquirySchema.parse(await req.json());
-  } catch {
-    return NextResponse.json({ success: false, error: "Please fill in the required fields" }, { status: 400 });
+  const parsed = LeadSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) {
+    const field = String(parsed.error.issues[0]?.path[0] ?? "");
+    const error = field === "contact" ? "Add an email address or a phone number so we can answer."
+      : field === "email" ? "That email address looks incomplete." : field === "phone" ? "That phone number has letters or symbols we can't dial."
+      : "Add your name, then send it again.";
+    return NextResponse.json({ field, error }, { status: 400 });
   }
+  const l = parsed.data;
+  if (l.website2) return NextResponse.json({ ok: true }); // hidden field, only bots fill it in
 
-  // Bots fill the hidden field — pretend success, drop it.
-  if (lead.hp) return NextResponse.json({ success: true });
+  const results = await Promise.all([
+    storeReady() ? delivered("lead store", createLead(l)) : false,
+    alertOwner(
+      `New project: ${l.business || l.name}`,
+      [`Name: ${l.name}`, `Business: ${l.business || "Not given"}`, `Industry: ${industryName(l.industry)}`, `Email: ${l.email || "Not given"}`,
+        `Phone: ${l.phone || "Not given"}`, `Message: ${l.message || "None"}`, `Sent from: ${l.source || "Not given"}`, ...attributionLines(l.attribution)].join("\n"),
+      l.email || undefined
+    ),
+  ]);
+  if (results.some(Boolean)) return NextResponse.json({ ok: true });
 
-  // Fallback record in Vercel logs (Project → Logs, search "[LEAD]").
-  console.log("[LEAD]", JSON.stringify({ ...lead, hp: undefined, submittedAt: new Date().toISOString() }));
-
-  const results = await Promise.allSettled([sendEmail(lead), sendWebhook(lead)]);
-  results.forEach((r) => {
-    if (r.status === "rejected") console.error("[LEAD] delivery failed:", r.reason instanceof Error ? r.reason.message : r.reason);
-  });
-
-  return NextResponse.json({ success: true });
+  console.error("[inquiry] not delivered: no storage, email or webhook worked");
+  return NextResponse.json(
+    { error: SITE.email ? `Your message did not go through. Email us at ${SITE.email} instead.` : "Your message did not go through. Your text is still here, so try again in a few minutes." },
+    { status: 502 }
+  );
 }

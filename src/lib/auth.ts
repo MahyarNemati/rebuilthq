@@ -1,11 +1,13 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
 const ADMIN_API_KEY = process.env.ADMIN_API_KEY;
 
 export function validateApiKey(request: Request): boolean {
-  if (!ADMIN_API_KEY) return true; // Skip if not configured
-  const key = request.headers.get("x-api-key");
-  return key === ADMIN_API_KEY;
+  if (!ADMIN_API_KEY) return false; // No key configured means nobody gets in
+  const given = Buffer.from(request.headers.get("x-api-key") ?? "");
+  const wanted = Buffer.from(ADMIN_API_KEY);
+  return given.length === wanted.length && timingSafeEqual(given, wanted);
 }
 
 export function unauthorizedResponse() {

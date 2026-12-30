@@ -1,11 +1,16 @@
+const dev = process.env.NODE_ENV === "development";
+const tag = Boolean(process.env.NEXT_PUBLIC_GTAG_ID);
+const google = tag ? " https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com" : "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    unoptimized: true,
-  },
+  poweredByHeader: false,
+  outputFileTracingIncludes: { "/**/opengraph-image": ["./src/assets/**"] },
   async redirects() {
-    // The old /book page needs a database that isn't configured — send visitors to the audit form instead.
-    return [{ source: "/book", destination: "/#audit", permanent: false }];
+    return [
+      { source: "/law", destination: "/law-firm-websites", permanent: false },
+      { source: "/contact", destination: "/book", permanent: false },
+    ];
   },
   async headers() {
     return [
@@ -21,12 +26,13 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com",
-              "font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com",
-              "img-src 'self' data: blob:",
-              "connect-src 'self'",
-              "frame-ancestors 'none'",
+              `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}${google}`,
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self'",
+              `img-src 'self' data: blob:${google}`,
+              `connect-src 'self'${dev ? " ws:" : ""}${google}`,
+              `frame-src 'self'${tag ? " https://td.doubleclick.net https://www.googletagmanager.com" : ""}`,
+              "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
             ].join("; "),
           },
         ],

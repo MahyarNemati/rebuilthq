@@ -1,0 +1,39 @@
+.controls { display: grid; border: 1px solid #000; background: #fff; }
+.nameBox { padding: 14px 18px 10px; border-bottom: 1px solid #000; }
+.nameBox label, .trades legend { font-weight: 600; font-size: 1rem; }
+.name { width: 100%; border: 0; border-radius: 0; background: none; font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.5rem); letter-spacing: -0.04em; line-height: 1.2; padding: 2px 0 4px; min-height: 48px; }
+.name::placeholder { color: #767676; }
+.name:focus { outline: none; }
+.nameBox:focus-within { box-shadow: inset 0 0 0 3px #000; }
+.trades { padding: 14px 0 0; min-width: 0; }
+.trades legend { float: left; width: 100%; padding: 0 18px 10px; }
+.trades > div { clear: both; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #000; }
+.trades label { position: relative; cursor: pointer; }
+.trades input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.trades span { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 6px 8px; font-weight: 600; font-size: 1rem; letter-spacing: -0.02em; border-top: 8px solid var(--c); text-align: center; }
+.trades label:nth-child(3n + 2) span, .trades label:nth-child(3n) span { border-left: 1px solid #000; }
+.trades label:hover span { background: var(--field); }
+.trades input:checked + span { background: var(--c); color: var(--on); }
+.trades input:focus-visible + span { outline: 3px solid #000; outline-offset: -6px; }
+
+.stage { position: relative; margin-top: 24px; }
+.wide { display: none; }
+.phone { margin-inline: auto; }
+.wipe { position: absolute; inset: 0; background: var(--mark); transform-origin: left; animation: wipe 0.7s cubic-bezier(0.7, 0, 0.2, 1) both; pointer-events: none; z-index: 3; }
+@keyframes wipe { 0% { clip-path: inset(0); } 100% { clip-path: inset(0 0 0 100%); } }
+.caption { display: grid; gap: 12px; margin-top: 18px; font-size: 1rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+@media (min-width: 900px) {
+  .controls { grid-template-columns: 4fr 8fr; }
+  .nameBox { border-bottom: 0; border-right: 1px solid #000; }
+  .trades > div { grid-template-columns: repeat(6, 1fr); }
+  .trades label + label span { border-left: 1px solid #000; }
+  .wide { display: flex; }
+  .phone { display: none; }
+  .caption { grid-template-columns: 1fr auto; }
+}
+@media (min-width: 1180px) {
+  .stage { display: grid; grid-template-columns: 1fr 344px; gap: 24px; align-items: end; }
+  .phone { display: block; margin: 0; max-width: 344px; }
+}

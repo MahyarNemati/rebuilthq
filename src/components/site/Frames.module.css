@@ -1,0 +1,10 @@
+.browser { border: 1px solid #000; background: #fff; display: flex; flex-direction: column; min-width: 0; }
+.bar { flex: none; height: 40px; border-bottom: 1px solid #000; display: flex; align-items: center; padding: 0 14px; }
+.address { font-size: 0.9375rem; color: var(--grey); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.view { height: 620px; overflow: auto; overscroll-behavior: auto; position: relative; }
+.view:focus-visible, .screenScroll:focus-visible { outline-offset: -3px; }
+@media (min-width: 900px) { .view { height: 700px; } }
+
+.phone { width: 100%; max-width: 356px; aspect-ratio: 356 / 720; background: #000; border-radius: 46px; padding: 11px; flex: none; }
+.screen, .screenScroll { height: 100%; border-radius: 36px; overflow: hidden; background: #fff; position: relative; }
+.screenScroll { overflow-y: auto; scrollbar-width: none; }

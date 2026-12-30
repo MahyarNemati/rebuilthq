@@ -1,7 +1,7 @@
 (function() {
   "use strict";
 
-  var WIDGET_HOST = document.currentScript?.getAttribute("data-host") || "https://rebuilthq.com";
+  var WIDGET_HOST = document.currentScript?.getAttribute("data-host") || "https://rebuilth.com";
   var TENANT = document.currentScript?.getAttribute("data-tenant") || "default";
   var COLOR = document.currentScript?.getAttribute("data-color") || "#8b5cf6";
   var GREETING = document.currentScript?.getAttribute("data-greeting") || "Hi! How can I help you?";

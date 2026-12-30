@@ -1,0 +1,60 @@
+.root { container-type: inline-size; background: #a9dcf0; color: #12305a; font-size: 17px; line-height: 1.45; }
+.page button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.page :focus-visible { outline-color: #12305a; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; padding: 16px 18px; }
+.name { min-width: 0; font-weight: 800; font-size: 21px; line-height: 1.05; letter-spacing: -0.03em; font-stretch: 85%; overflow-wrap: anywhere; }
+.call { flex: none; background: #12305a; color: #fff !important; font-weight: 700 !important; border-radius: 10px; padding: 12px 16px; }
+.call:hover { background: #e4552d; }
+.h1 { padding: 22px 18px 0; font-weight: 800; font-size: clamp(3.3rem, 12cqi, 10rem); line-height: 0.84; letter-spacing: -0.055em; font-stretch: 82%; text-wrap: balance; }
+.sub { padding: 16px 18px 0; font-size: clamp(1.1rem, 2cqi, 1.4rem); max-width: 28em; line-height: 1.35; }
+
+.stage { display: grid; margin-top: 18px; }
+.house { display: block; width: 100%; height: auto; background: #a9dcf0; }
+.fixture { cursor: pointer; fill: #fff; stroke: #12305a; stroke-width: 4; stroke-linejoin: round; }
+.fixture > rect:first-child { stroke: none; }
+.fixture:hover { fill: #fff2bf; }
+.on, .on:hover { fill: #ffd34d; }
+.fixture .water { stroke: #2f8fd0; stroke-dasharray: 5 7; fill: none; }
+.trace { fill: none; stroke: #12305a; stroke-width: 15; stroke-linejoin: round; stroke-dasharray: 1; animation: trace 0.7s ease-out both; }
+.flow { fill: none; stroke: #4fc3ff; stroke-width: 7; stroke-linejoin: round; stroke-dasharray: 16 12; animation: flow 0.8s linear infinite; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+.label, .labelLight { font-size: 21px; font-weight: 700; fill: #12305a; }
+.labelLight { fill: #fff; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; background: #12305a; }
+.chips button { background: #2a4b7c; color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 600 !important; }
+.chips button:hover { background: #3a609a; }
+.chips button[aria-pressed="true"] { background: #ffd34d; color: #12305a; }
+.chips :focus-visible { outline-color: #fff; }
+.panel { background: #fff; padding: 26px 18px 30px; display: grid; gap: 14px; align-content: start; }
+.sign { font-weight: 800; font-size: clamp(2rem, 4.2cqi, 3.2rem); line-height: 0.95; letter-spacing: -0.045em; font-stretch: 85%; text-wrap: balance; }
+.shut { background: #ffd34d; padding: 14px 16px; border-radius: 10px; }
+.price { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+.pickTime { border-top: 2px solid #cfe1ea; padding-top: 14px; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; }
+.times button { background: #a9dcf0; padding: 12px 14px; border-radius: 10px; font-weight: 700 !important; }
+.times button:hover { background: #12305a; color: #fff; }
+.done { background: #d8f1dc; padding: 14px 16px; border-radius: 10px; }
+
+.facts { background: #fff; display: grid; gap: 28px; padding: 34px 18px 46px; }
+.h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.05; letter-spacing: -0.035em; font-stretch: 88%; margin-bottom: 8px; }
+.big { background: #e4552d; color: #1d0a04; padding: 48px 18px; display: grid; gap: 12px; }
+.h2 { font-weight: 800; font-size: clamp(2rem, 5cqi, 3.8rem); line-height: 0.95; letter-spacing: -0.045em; font-stretch: 85%; }
+.number { font-weight: 800; font-size: clamp(2.7rem, 12.5cqi, 11rem); line-height: 0.9; letter-spacing: -0.065em; font-stretch: 78%; white-space: nowrap; }
+.big p:last-child { max-width: 30em; font-size: 1.12rem; }
+.foot { background: #12305a; color: #cfe1ea; padding: 22px 18px; font-size: 15px; }
+
+@container (min-width: 760px) {
+  .top { padding: 22px 40px; }
+  .name { font-size: 28px; }
+  .h1 { padding: 26px 40px 0; }
+  .sub { padding: 20px 40px 0; }
+  .stage { grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto; margin-top: 26px; }
+  .house { grid-column: 1; grid-row: 1; align-self: end; }
+  .chips { grid-column: 1; grid-row: 2; padding: 18px 24px; }
+  .panel { grid-column: 2; grid-row: 1 / -1; padding: 34px 34px 38px; }
+  .facts { grid-template-columns: repeat(3, 1fr); padding: 64px 40px 80px; gap: 36px; }
+  .big { padding: 80px 40px; }
+  .foot { padding: 26px 40px; }
+}

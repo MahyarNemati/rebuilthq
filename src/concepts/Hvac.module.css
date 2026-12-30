@@ -1,0 +1,53 @@
+.root { container-type: inline-size; --bg: #ff9d6b; --deep: #5c1700; --ink: #2a0c02; --soft: #ffc7a8; font-size: 17px; line-height: 1.5; font-weight: 350; background: var(--bg); color: var(--ink); transition: background-color 0.6s, color 0.6s; }
+.root[data-mode="mild"] { --bg: #e3e58f; --deep: #3b4600; --ink: #1f2500; --soft: #f1f2bf; }
+.root[data-mode="hot"] { --bg: #8dd3f7; --deep: #003a5e; --ink: #001f33; --soft: #c4e9fc; }
+.page button { font: inherit; color: inherit; border: 0; cursor: pointer; background: none; }
+.page :focus-visible { outline-color: var(--ink); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 18px 20px; }
+.name { font-weight: 700; font-size: 21px; letter-spacing: -0.04em; line-height: 1.1; overflow-wrap: anywhere; }
+.nav { display: flex; gap: 20px; font-size: 16px; }
+.nav button { min-height: 36px; }
+.nav button:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.hero { display: grid; gap: 26px; padding: 6px 20px 44px; }
+.dialBox { display: grid; justify-items: center; gap: 14px; }
+.dial { width: min(100%, 330px); height: auto; touch-action: none; cursor: grab; user-select: none; }
+.dial:active { cursor: grabbing; }
+.rim { fill: var(--soft); transition: fill 0.6s; }
+.face { fill: var(--deep); transition: fill 0.6s; }
+.tick, .tickOn { stroke: var(--deep); stroke-linecap: round; opacity: 0.25; }
+.tickOn { opacity: 1; }
+.needle { stroke: var(--deep); stroke-width: 15; stroke-linecap: round; }
+.temp { font-size: 84px; font-weight: 500; letter-spacing: -0.06em; text-anchor: middle; fill: #fff; font-variant-numeric: tabular-nums; }
+.where { font-size: 19px; text-anchor: middle; fill: #fff; }
+.slider { width: min(100%, 330px); display: grid; gap: 6px; text-align: center; font-size: 15px; }
+.slider input { width: 100%; height: 32px; accent-color: var(--deep); cursor: pointer; }
+.words { display: grid; gap: 18px; align-content: center; }
+.h1 { font-weight: 600; font-size: clamp(2.3rem, 5.9cqi, 5rem); line-height: 1; letter-spacing: -0.06em; text-wrap: balance; }
+.body { font-size: 1.12rem; max-width: 29em; }
+.offer { background: var(--soft); border-radius: 26px; padding: 22px; transition: background-color 0.6s; }
+.offerName { font-weight: 600; font-size: 1.35rem; letter-spacing: -0.03em; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.slots button { background: var(--deep); color: #fff; border-radius: 100px; padding: 12px 18px; font-weight: 450; }
+.slots button:hover { background: #000; }
+.done { margin-top: 14px; }
+
+.h2 { font-weight: 600; font-size: clamp(1.7rem, 3.7cqi, 3rem); line-height: 1.05; letter-spacing: -0.05em; text-wrap: balance; }
+.checks, .plan, .rooms { display: grid; gap: 22px; padding: 44px 20px; }
+.checks { background: var(--deep); color: #fff; transition: background-color 0.6s; }
+.checks li { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.35); font-size: 1.12rem; }
+.plan { background: #fff; color: #111; }
+.plan dl { display: grid; gap: 18px; }
+.plan dt { font-weight: 600; font-size: 1.15rem; }
+.rooms p { font-size: 1.12rem; max-width: 34em; }
+.foot { padding: 20px; font-size: 15px; border-top: 1px solid; }
+
+@container (min-width: 760px) {
+  .top { padding: 24px 44px; }
+  .name { font-size: 26px; }
+  .hero { grid-template-columns: 5fr 7fr; gap: 48px; padding: 18px 44px 64px; align-items: center; }
+  .dial, .slider { width: 100%; max-width: 440px; }
+  .offer { padding: 28px 30px; }
+  .checks, .plan, .rooms { grid-template-columns: 5fr 7fr; gap: 48px; padding: 76px 44px; }
+  .foot { padding: 26px 44px; }
+}
