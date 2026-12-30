@@ -6,8 +6,9 @@ import { AuditStart } from "@/components/site/AuditStart";
 import { BookBand, Faq, IndustryIndex } from "@/components/site/Blocks";
 import { ConceptFrame } from "@/components/site/ConceptFrame";
 import { PhoneFrame } from "@/components/site/Frames";
+import { RememberMarket } from "@/components/site/Market";
 import { crumbsLd, faqLd, JsonLd, serviceLd } from "@/components/site/JsonLd";
-import { bySlug, CONCEPTS, INDUSTRIES } from "@/lib/industries";
+import { aNoun, bySlug, CONCEPTS, INDUSTRIES, plural } from "@/lib/industries";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ industry: string }> };
@@ -53,8 +54,8 @@ export default async function IndustryPage({ params }: Props) {
         <div className="wrap">
           <div className="grid12 sec-head"><h2 className="t2 c7">{i.searches.title}</h2><p className="copy c5">{i.searches.intro}</p></div>
           <table className="searches">
-            <thead><tr><th scope="col">What people type</th><th scope="col">The page that answers</th><th scope="col">What that page has to do</th></tr></thead>
-            <tbody>{i.searches.rows.map((r) => <tr key={r.q}><td className="q"><span>{r.q}</span></td><td className="p">{r.page}</td><td>{r.job}</td></tr>)}</tbody>
+            <thead><tr><th scope="col">What people type</th><th scope="col">The page that answers</th><th scope="col">What that page has to do</th><th scope="col">What it wins you</th></tr></thead>
+            <tbody>{i.searches.rows.map((r) => <tr key={r.q}><td className="q"><span>{r.q}</span></td><td className="p">{r.page}</td><td className="j">{r.job}</td><td className="w">{r.win}</td></tr>)}</tbody>
           </table>
         </div>
       </section>
@@ -68,20 +69,21 @@ export default async function IndustryPage({ params }: Props) {
             <p className="small">Concept project. Press anything, it works.</p>
             <Link href="/apps" className="link">How we build apps</Link>
           </div>
-          <div className="c6 demo-phone"><PhoneFrame label={`Example app for a ${i.noun}`}><AppDemo id={i.key} /></PhoneFrame></div>
+          <div className="c6 demo-phone"><PhoneFrame label={`Example app for ${aNoun(i.noun)}`}><AppDemo id={i.key} /></PhoneFrame></div>
         </div>
       </section>
 
       <section className="band band-top">
         <div className="wrap">
-          <div className="grid12 sec-head"><h2 className="t2 c7">Already have a website? See how it scores.</h2><p className="copy c5">We check your homepage for the things that matter to a {i.noun}. Free, no email needed.</p></div>
+          <div className="grid12 sec-head"><h2 className="t2 c7">Already have a website? See how it scores.</h2><p className="copy c5">We check your homepage for the things that matter to {aNoun(i.noun)}. Free, no email needed.</p></div>
           <AuditStart industry={i.key} />
         </div>
       </section>
 
-      <Faq title={`Questions from ${i.name === "Law firms" ? "law firms" : `${i.noun.replace(/y$/, "ies")}`}`} items={i.faqs} />
+      <Faq title={`Questions from ${plural(i.noun)}`} items={i.faqs} />
       <BookBand industry={i.key} />
       <IndustryIndex except={i.key} title="Other industries we build for" />
+      <RememberMarket id={i.key} />
       <JsonLd data={[serviceLd(i.meta.title.replace(" | Rebuilth", ""), i.meta.description, `/${i.slug}`, i.name), faqLd(i.faqs), crumbsLd([i.name, `/${i.slug}`])]} />
     </>
   );

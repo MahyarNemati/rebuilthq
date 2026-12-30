@@ -29,13 +29,18 @@ Status: the site is built and tested against a local copy of the database. What 
 before launch. They are not linked from the new site.
 
 ## Design direction
-Swiss: pure white, black, one family (Archivo with its width axis), visible 12 column grid, left aligned, square corners.
-Colour is information. Utility crews mark the ground by colour before digging: red power, blue water, yellow gas, pink
-survey, green drains, orange communications. Each industry uses its colour, law uses purple (its academic colour), and
-Rebuilth uses orange. `data-mark="<industry key>"` anywhere on a page sets `--mark` for the page and the logo's leg.
+White paper, ink navy and one theme blue (tokens in `src/app/globals.css`), one family (Archivo with its width axis),
+12 column grid, left aligned, hairlines instead of boxes. The owner rejected a colour per industry: keep the site's own
+chrome to the one hue. The concept sites keep their own palettes.
 
-Signature: in the hero, type a business name and pick a trade, and a live concept site rebuilds with that name.
-Everything else stays quiet. Avoid: dark hero with lime button, stock photos, card grids, eyebrow labels, all caps
+Signature: the homepage is about the visitor's market. The hero is one sentence, "I run [name], [a plumbing company]".
+The name is a text field and the trade is one menu, never a row of six tabs (the owner does not want the trades
+listed out to click through). Typing a name that says the trade ("Marlow Electric") picks it. Under the sentence the
+board shows that market: its hook, then one customer at a time (what they search, the page they land on, what that
+page wins, from `searches.rows` in `src/lib/industries.ts`), beside the live concept site with the typed name on it.
+The sections below (before they call, the app demo, the audit menu, the booking link) follow the same market through
+`src/lib/market.ts`, and visiting an industry page sets it. Industry pages are reached from the Industries menu in the
+header, the hero link and the footer. Everything else stays quiet. Avoid: dark hero with lime button, stock photos, card grids, eyebrow labels, all caps
 labels, arrows in buttons, middle dots, single coloured words in headlines. No dashes or hyphens in visible copy.
 
 Honesty rule: each concept carries one short "Concept project" label. The owner does not want the copy to dwell on

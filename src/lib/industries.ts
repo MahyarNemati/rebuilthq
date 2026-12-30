@@ -16,7 +16,7 @@ export type Industry = {
   sub: string;
   ad: { h1: string; sub: string; points: string[] };
   before: { title: string; items: { t: string; b: string }[] };
-  searches: { title: string; intro: string; rows: { q: string; page: string; job: string }[] };
+  searches: { title: string; intro: string; rows: { q: string; page: string; job: string; win: string }[] }; // win: the work that page is built to bring in
   feature: { title: string; body: string };
   app: { title: string; body: string; points: string[] };
   faqs: { q: string; a: string }[];
@@ -54,11 +54,11 @@ export const INDUSTRIES: Industry[] = [
       title: "The searches your site should answer",
       intro: "Each of these deserves its own page. One general page called Services cannot answer all of them well.",
       rows: [
-        { q: "what to do after a car accident", page: "Car accidents", job: "Give the first steps, then offer a free case review" },
-        { q: "how much does a divorce cost", page: "Divorce and separation", job: "Explain your fees and what makes a case simple or complex" },
-        { q: "do I need a will or a trust", page: "Wills and trusts", job: "Answer it honestly, with a short comparison" },
-        { q: "arrested for the first time", page: "Criminal defense", job: "Show a phone number first, everything else second" },
-        { q: "abogado de inmigración cerca de mí", page: "Immigration, in Spanish", job: "A full page in the client's language, not a machine translation" },
+        { q: "what to do after a car accident", page: "Car accidents", job: "Give the first steps, then offer a free case review", win: "A case review request" },
+        { q: "how much does a divorce cost", page: "Divorce and separation", job: "Explain your fees and what makes a case simple or complex", win: "A first consultation" },
+        { q: "do I need a will or a trust", page: "Wills and trusts", job: "Answer it honestly, with a short comparison", win: "An estate planning client" },
+        { q: "arrested for the first time", page: "Criminal defense", job: "Show a phone number first, everything else second", win: "The first call they make" },
+        { q: "abogado de inmigración cerca de mí", page: "Immigration, in Spanish", job: "A full page in the client's language, not a machine translation", win: "An inquiry in Spanish" },
       ],
     },
     feature: {
@@ -109,11 +109,11 @@ export const INDUSTRIES: Industry[] = [
       title: "The searches your site should answer",
       intro: "Renovation searches start early and get specific. These pages meet people at each stage.",
       rows: [
-        { q: "kitchen renovation cost", page: "Kitchen renovations", job: "Give real ranges by size and finish" },
-        { q: "small bathroom layout ideas", page: "Bathroom projects", job: "Show finished rooms with their floor plans" },
-        { q: "do I need a permit to finish my basement", page: "Basements and permits", job: "Explain what you handle with the city" },
-        { q: "how long does a home addition take", page: "Additions", job: "Lay out the stages and typical weeks for each" },
-        { q: "renovation contractor near me", page: "Service area", job: "Name the towns you truly work in, with projects from each" },
+        { q: "kitchen renovation cost", page: "Kitchen renovations", job: "Give real ranges by size and finish", win: "A lead who knows the budget" },
+        { q: "small bathroom layout ideas", page: "Bathroom projects", job: "Show finished rooms with their floor plans", win: "A bathroom inquiry" },
+        { q: "do I need a permit to finish my basement", page: "Basements and permits", job: "Explain what you handle with the city", win: "A basement project" },
+        { q: "how long does a home addition take", page: "Additions", job: "Lay out the stages and typical weeks for each", win: "A serious addition inquiry" },
+        { q: "renovation contractor near me", page: "Service area", job: "Name the towns you truly work in, with projects from each", win: "A site visit worth the drive" },
       ],
     },
     feature: {
@@ -163,11 +163,11 @@ export const INDUSTRIES: Industry[] = [
       title: "The searches your site should answer",
       intro: "Urgent and planned searches need different pages. Sending both to the homepage wastes the click.",
       rows: [
-        { q: "burst pipe what to do", page: "Burst pipes and leaks", job: "Say where the shutoff is, then show the number" },
-        { q: "no hot water", page: "Water heaters", job: "Cover repair and replacement with starting prices" },
-        { q: "drain keeps clogging", page: "Drains and sewers", job: "Explain why it returns and what a camera inspection finds" },
-        { q: "toilet running all night", page: "Fixtures and repairs", job: "Offer a booking window, no call needed" },
-        { q: "24 hour plumber near me", page: "Emergency plumbing", job: "Nothing but hours, area and a call button" },
+        { q: "burst pipe what to do", page: "Burst pipes and leaks", job: "Say where the shutoff is, then show the number", win: "The emergency call" },
+        { q: "no hot water", page: "Water heaters", job: "Cover repair and replacement with starting prices", win: "A water heater job" },
+        { q: "drain keeps clogging", page: "Drains and sewers", job: "Explain why it returns and what a camera inspection finds", win: "A camera inspection" },
+        { q: "toilet running all night", page: "Fixtures and repairs", job: "Offer a booking window, no call needed", win: "A booking with no phone call" },
+        { q: "24 hour plumber near me", page: "Emergency plumbing", job: "Nothing but hours, area and a call button", win: "The after hours call" },
       ],
     },
     feature: {
@@ -217,11 +217,11 @@ export const INDUSTRIES: Industry[] = [
       title: "The searches your site should answer",
       intro: "The searches with the best jobs behind them are questions. Answer them better than anyone nearby.",
       rows: [
-        { q: "ev charger installation cost", page: "EV chargers", job: "List what changes the price: distance, panel, permit" },
-        { q: "do I need a 200 amp panel", page: "Panel upgrades", job: "Let them check their own load, then offer a visit" },
-        { q: "breaker keeps tripping", page: "Troubleshooting", job: "Say what's safe to try and when to stop" },
-        { q: "knob and tube wiring insurance", page: "Rewiring older homes", job: "Speak to the insurance problem directly" },
-        { q: "commercial electrician near me", page: "Commercial work", job: "Show the types of buildings and the certificates" },
+        { q: "ev charger installation cost", page: "EV chargers", job: "List what changes the price: distance, panel, permit", win: "A charger installation" },
+        { q: "do I need a 200 amp panel", page: "Panel upgrades", job: "Let them check their own load, then offer a visit", win: "A panel upgrade visit" },
+        { q: "breaker keeps tripping", page: "Troubleshooting", job: "Say what's safe to try and when to stop", win: "A service call" },
+        { q: "knob and tube wiring insurance", page: "Rewiring older homes", job: "Speak to the insurance problem directly", win: "A rewiring job" },
+        { q: "commercial electrician near me", page: "Commercial work", job: "Show the types of buildings and the certificates", win: "A commercial account" },
       ],
     },
     feature: {
@@ -271,11 +271,11 @@ export const INDUSTRIES: Industry[] = [
       title: "The searches your site should answer",
       intro: "Demand swings with the weather, so the pages have to be ready before the forecast is.",
       rows: [
-        { q: "ac not blowing cold", page: "AC repair", job: "Two things to check, then book the first slot" },
-        { q: "furnace replacement cost", page: "Furnace installation", job: "Ranges by home size, with financing explained" },
-        { q: "heat pump rebates", page: "Heat pumps", job: "Keep current programs listed and dated" },
-        { q: "furnace tune up", page: "Maintenance plans", job: "What's checked, the price and a sign up button" },
-        { q: "one room always cold", page: "Uneven temperatures", job: "Explain ducts, zones and what a visit finds out" },
+        { q: "ac not blowing cold", page: "AC repair", job: "Two things to check, then book the first slot", win: "A repair booking" },
+        { q: "furnace replacement cost", page: "Furnace installation", job: "Ranges by home size, with financing explained", win: "A replacement quote" },
+        { q: "heat pump rebates", page: "Heat pumps", job: "Keep current programs listed and dated", win: "A heat pump installation" },
+        { q: "furnace tune up", page: "Maintenance plans", job: "What's checked, the price and a sign up button", win: "A new plan member" },
+        { q: "one room always cold", page: "Uneven temperatures", job: "Explain ducts, zones and what a visit finds out", win: "A ductwork job" },
       ],
     },
     feature: {
@@ -325,11 +325,11 @@ export const INDUSTRIES: Industry[] = [
       title: "The searches your site should answer",
       intro: "Design and maintenance customers search differently. Each group gets its own path.",
       rows: [
-        { q: "backyard patio ideas", page: "Patios and stone", job: "Show finished projects with materials named" },
-        { q: "landscape design cost", page: "Garden design", job: "Explain the design fee and what it covers" },
-        { q: "weekly lawn care prices", page: "Maintenance plans", job: "Price by lot size with a start date" },
-        { q: "low maintenance front yard", page: "Easy care planting", job: "A real plant list for your climate" },
-        { q: "yard floods when it rains", page: "Drainage and grading", job: "Explain the fix and show one you've done" },
+        { q: "backyard patio ideas", page: "Patios and stone", job: "Show finished projects with materials named", win: "A patio project" },
+        { q: "landscape design cost", page: "Garden design", job: "Explain the design fee and what it covers", win: "A paid design" },
+        { q: "weekly lawn care prices", page: "Maintenance plans", job: "Price by lot size with a start date", win: "A weekly client" },
+        { q: "low maintenance front yard", page: "Easy care planting", job: "A real plant list for your climate", win: "A planting job" },
+        { q: "yard floods when it rains", page: "Drainage and grading", job: "Explain the fix and show one you've done", win: "A drainage job" },
       ],
     },
     feature: {
@@ -351,6 +351,8 @@ export const INDUSTRIES: Industry[] = [
 ];
 
 export const byKey = Object.fromEntries(INDUSTRIES.map((i) => [i.key, i])) as Record<IndustryKey, Industry>;
+export const aNoun = (noun: string) => `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;        // an electrical company
+export const plural = (noun: string) => (noun.endsWith("y") ? `${noun.slice(0, -1)}ies` : `${noun}s`); // plumbing companies
 export const bySlug = (slug: string) => INDUSTRIES.find((i) => i.slug === slug);
 
 // The fictional businesses behind the concept sites. Invented for demonstration.

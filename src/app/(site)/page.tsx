@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { AppDemo } from "@/apps";
-import { BookBand, Faq, IndustryIndex, Steps } from "@/components/site/Blocks";
-import { AuditStart } from "@/components/site/AuditStart";
-import { PhoneFrame } from "@/components/site/Frames";
+import { Faq, Steps } from "@/components/site/Blocks";
 import { faqLd, JsonLd } from "@/components/site/JsonLd";
+import { MarketApp, MarketAudit, MarketBefore, MarketBook } from "@/components/site/Market";
 import { Studio } from "@/components/site/Studio";
 import { FAQS } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
@@ -17,16 +15,17 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <div className="grid12 hero-top">
-            <h1 className="t1 c9">See your next website before you call us.</h1>
-            <p className="copy c3">Rebuilth designs and builds websites and apps for law firms, contractors and the trades. Type your name and pick your trade.</p>
+            <h1 className="t1 c8">Be the business they call first.</h1>
+            <p className="copy c4">Rebuilth designs and builds websites and apps for law firms, contractors and the trades. Say what you run and see how yours wins the work.</p>
           </div>
           <Studio />
         </div>
       </section>
 
-      <IndustryIndex title="Built for the way your customers look for you" intro="Someone with a flooded kitchen and someone planning a garden don't read a page the same way. Each industry gets its own pages, its own words and its own tools." />
+      <MarketBefore />
+      <MarketApp />
 
-      <section className="band band-top">
+      <section className="band">
         <div className="wrap grid12 offers">
           <div className="offer c6">
             <h2 className="t2">Websites that bring in the work</h2>
@@ -43,28 +42,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band demo-band">
-        <div className="wrap grid12 demo-grid">
-          <div className="c6 demo-phone"><PhoneFrame label="Example job app"><AppDemo id="plumbing" /></PhoneFrame></div>
-          <div className="c6 demo-text">
-            <h2 className="t2">Run a plumber&apos;s Tuesday</h2>
-            <p className="lead">Open a job, tell the customer you&apos;re coming, tick off the work and take the payment before you leave the driveway.</p>
-            <p><strong>Concept project.</strong> Press anything, it works.</p>
-          </div>
-        </div>
-      </section>
-
       <Steps title="From first call to launch" />
 
       <section className="band band-top">
         <div className="wrap">
           <div className="grid12 sec-head"><h2 className="t2 c7">What is your website losing you today?</h2><p className="copy c5">We read your homepage the way Google and a customer in a hurry would, then list what&apos;s missing. It takes about ten seconds and we don&apos;t ask for your email.</p></div>
-          <AuditStart />
+          <MarketAudit />
         </div>
       </section>
 
       <Faq items={FAQS} />
-      <BookBand />
+      <MarketBook />
       <JsonLd data={[faqLd(FAQS)]} />
     </>
   );
