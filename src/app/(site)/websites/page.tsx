@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { BookBand, Faq, IndustryIndex, PageHero, Steps } from "@/components/site/Blocks";
+import { BookBand, Faq, IndustryIndex, PageHero } from "@/components/site/Blocks";
 import { crumbsLd, faqLd, JsonLd, serviceLd } from "@/components/site/JsonLd";
+import { Timeline } from "@/components/site/Timeline";
 import { WorkShot } from "@/components/site/WorkShot";
 import { pageMeta } from "@/lib/seo";
 
-const DESC = "Custom websites for law firms, contractors and trades: written, designed, built and set up on Google for you. You own the domain, the site and every inquiry.";
+const DESC = "Custom websites for local businesses, clinics and tech companies: written, designed, built and set up on Google for you. You own all of it.";
 export const metadata = pageMeta("Custom Website Design for Local Businesses | Rebuilth", DESC, "/websites");
 
 const PARTS = [
   { t: "The words", b: "We interview you, then write every page in language your customers use. You correct what we got wrong." },
-  { t: "The design", b: "Drawn for your business. No theme, no stock photo of a handshake. The six examples on this site share nothing but the people who made them." },
+  { t: "The design", b: "Drawn for your business. No theme, no stock photo of a handshake. The eleven examples on this site share nothing but the people who made them." },
   { t: "One tool that earns its place", b: "A price guide, a booking calendar, a load calculator, a plant list. One useful thing beats ten sections about your values." },
   { t: "A page per service", b: "Each job you want more of gets its own page, because that's how people search and how Google sorts." },
   { t: "Your Google profile", b: "Hours, services, areas and photos, matched to the site. For many local businesses it brings in as many calls as the website." },
@@ -35,7 +36,7 @@ export default function Websites() {
         <div className="c4" style={{ alignSelf: "end" }}><WorkShot id="law" phone /></div>
       </section>
       <section className="band band-top"><div className="wrap"><h2 className="t2 sec-head">What you get</h2><div className="facts">{PARTS.map((p) => <div key={p.t}><h3 className="t3">{p.t}</h3><p className="copy">{p.b}</p></div>)}</div></div></section>
-      <Steps title="How it goes" />
+      <Timeline title="How it goes" />
       <IndustryIndex title="See what yours would need" />
       <Faq items={FAQ} />
       <BookBand />

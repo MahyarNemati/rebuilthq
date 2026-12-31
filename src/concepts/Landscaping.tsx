@@ -2,7 +2,7 @@
 
 import { Young_Serif } from "next/font/google";
 import { useState } from "react";
-import { Head, useJump, type ConceptProps } from "./shared";
+import { Head, Reach, useJump, type ConceptProps } from "./shared";
 import s from "./Landscaping.module.css";
 
 const font = Young_Serif({ subsets: ["latin"], weight: "400", display: "swap", preload: false });
@@ -105,7 +105,7 @@ export default function Landscaping({ name, full }: ConceptProps) {
         <section className={s.spring} data-sec="spring">
           <Head full={full} level={2} className={s.h2}>The spring list opens in January.</Head>
           {sent ? <p role="status">You would now have a place in line and a call to look forward to. This is a demo, so nothing was sent.</p>
-            : <><p>We plant twelve gardens each spring, in the order people write to us.</p><button className={s.solid} onClick={() => setSent(true)}>Put my garden on the list</button></>}
+            : <><p>We plant twelve gardens each spring, in the order people write to us.</p><Reach className={s.solid} button="Put my garden on the list" onSend={() => setSent(true)} /></>}
         </section>
         <footer className={s.foot}><p>{name}. Garden design and planting.</p></footer>
       </div>

@@ -5,7 +5,7 @@ import type { IndustryKey } from "@/lib/industries";
 import s from "./apps.module.css";
 
 type Job = { time: string; what: string; who: string; where: string; gate: string; tasks: string[]; lines: [string, number][] };
-type Trade = Exclude<IndustryKey, "law" | "renovation">;
+type Trade = Extract<IndustryKey, "plumbing" | "electrical" | "hvac" | "landscaping">;
 
 const JOBS: Record<Trade, Job[]> = {
   plumbing: [

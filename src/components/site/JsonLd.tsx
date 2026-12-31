@@ -1,3 +1,4 @@
+import type { Question } from "@/lib/faqs";
 import { SITE } from "@/lib/site";
 
 export function JsonLd({ data }: { data: object | object[] }) {
@@ -5,9 +6,9 @@ export function JsonLd({ data }: { data: object | object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json.replace(/</g, "\\u003c") }} />;
 }
 
-export const faqLd = (items: { q: string; a: string }[]) => ({
+export const faqLd = (items: Question[]) => ({
   "@type": "FAQPage",
-  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.points ?? []).map((p) => `${p.t}: ${p.b}`)].join(" ") } })),
 });
 
 export const crumbsLd = (...trail: [string, string][]) => ({

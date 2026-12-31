@@ -1,32 +1,32 @@
-import Link from "next/link";
-import { INDUSTRIES } from "@/lib/industries";
-import { NAV, SITE } from "@/lib/site";
-import { LogoMark } from "./Logo";
+import { SITE } from "@/lib/site";
+import { FootNav } from "./FootNav";
+import { FootWord } from "./FootWord";
+import { FootYear } from "./FootYear";
+import s from "./Footer.module.css";
 
 export function Footer() {
+  const contact = SITE.phone || SITE.email || SITE.address;
   return (
-    <footer className="foot">
-      <div className="wrap grid12 foot-grid">
-        <div className="foot-key">
-          <p className="t3">{SITE.tagline}.</p>
-          <p>Written, designed and built for you. You own the domain, the site and every inquiry.</p>
+    <footer className={`foot ${s.foot}`}>
+      <div className={`wrap grid12 ${s.top}`}>
+        <p className={`t2 ${s.say}`}>{SITE.tagline}.</p>
+        <div className={s.promise}>
+          <p className="copy">Written, designed and built for you. You own the domain, the site and every inquiry.</p>
+          {contact && (
+            <address className={s.contact}>
+              {SITE.phone && <a href={SITE.tel}>{SITE.phone}</a>}
+              {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+              {SITE.address && (SITE.maps ? <a href={SITE.maps}>{SITE.address}</a> : <span>{SITE.address}</span>)}
+            </address>
+          )}
         </div>
-        <nav aria-label="Industries">
-          <p className="foot-title">Industries</p>
-          <ul>{INDUSTRIES.map((i) => <li key={i.key}><Link href={`/${i.slug}`}>{i.name}</Link></li>)}</ul>
-        </nav>
-        <nav aria-label="Rebuilth">
-          <p className="foot-title">Rebuilth</p>
-          <ul>
-            {NAV.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
-            <li><Link href="/book">Book a call</Link></li>
-            <li><Link href="/privacy">Privacy</Link></li>
-            {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
-          </ul>
-        </nav>
       </div>
-      <div className="wrap foot-word" aria-hidden="true"><LogoMark /><span>Rebuilth</span></div>
-      <p className="wrap small foot-end">© {new Date().getFullYear()} Rebuilth.</p>
+      <FootNav />
+      <FootWord />
+      <div className={`wrap small ${s.end}`}>
+        <p>© <FootYear built={new Date().getFullYear()} /> Rebuilth.</p>
+        <a href="#top">Back to top</a>
+      </div>
     </footer>
   );
 }

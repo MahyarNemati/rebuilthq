@@ -5,12 +5,12 @@ import { WorkShot } from "@/components/site/WorkShot";
 import { CONCEPTS, INDUSTRIES } from "@/lib/industries";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("Example Websites for Law Firms, Contractors and Trades | Rebuilth", "Six working concept websites for law, renovation, plumbing, electrical, HVAC and landscaping. Open each one and use it.", "/work");
+export const metadata = pageMeta("Example Websites for Eleven Industries | Rebuilth", "Working concept websites for law, dental, med spas, restaurants, tech, auto repair and the trades. Open each one and use it.", "/work");
 
 export default function Work() {
   return (
     <>
-      <PageHero title="Six industries, six websites. Open one and use it." lead="Each one is a concept project, designed and built the way we'd build yours. Everything works, so press the buttons." />
+      <PageHero title="Eleven industries, eleven websites. Open one and use it." lead="Each one is a concept project built around a problem that trade really has. Everything works, so press the buttons." />
       <section className="wrap">
         <ul className="work">
           {INDUSTRIES.map((i, n) => {

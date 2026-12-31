@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { AppDemo } from "@/apps";
 import { aNoun, byKey, type IndustryKey } from "@/lib/industries";
 import { setMarket, useMarket } from "@/lib/market";
-import { AuditStart } from "./AuditStart";
+import { AuditTool } from "./AuditTool";
 import { BookBand } from "./Blocks";
 import { PhoneFrame } from "./Frames";
 
@@ -46,7 +46,7 @@ export function MarketApp() {
 
 export function MarketAudit() {
   const { key } = useMarket();
-  return <AuditStart key={key} preset={key} />;
+  return <AuditTool preset={key} />;
 }
 
 export function MarketBook() {
@@ -54,7 +54,7 @@ export function MarketBook() {
 }
 
 // Placed on an industry page, so the homepage opens on that market afterwards.
-export function RememberMarket({ id }: { id: IndustryKey }) {
-  useEffect(() => setMarket({ key: id, byHand: true }), [id]);
+export function RememberMarket({ id, name = "" }: { id?: IndustryKey; name?: string }) {
+  useEffect(() => setMarket({ ...(id ? { key: id, byHand: true } : {}), ...(name ? { name } : {}) }), [id, name]);
   return null;
 }

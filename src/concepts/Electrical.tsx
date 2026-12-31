@@ -2,7 +2,7 @@
 
 import { Big_Shoulders } from "next/font/google";
 import { useState } from "react";
-import { Head, useJump, type ConceptProps } from "./shared";
+import { Head, Reach, useJump, type ConceptProps } from "./shared";
 import s from "./Electrical.module.css";
 
 const font = Big_Shoulders({ subsets: ["latin"], display: "swap", preload: false });
@@ -124,7 +124,7 @@ export default function Electrical({ name, full }: ConceptProps) {
         <section className={s.visit} data-sec="visit">
           <Head full={full} level={2} className={s.h2}>Bring us the number: {load} amps.</Head>
           {sent ? <p role="status">The electrician would now see which circuits you switched on. This is a demo, so nothing was sent.</p>
-            : <button className={s.dark} onClick={() => setSent(true)}>Book a load check</button>}
+            : <Reach className={s.dark} button="Book a load check" onSend={() => setSent(true)} />}
         </section>
         <footer className={s.foot}><p>{name}. Panels, chargers and older homes.</p><p>This is an estimate to help you ask the right question, not a code calculation.</p></footer>
       </div>

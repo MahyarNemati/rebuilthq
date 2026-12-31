@@ -12,6 +12,11 @@ const load = {
   electrical: () => import("./Electrical"),
   hvac: () => import("./Hvac"),
   landscaping: () => import("./Landscaping"),
+  dental: () => import("./Dental"),
+  medspa: () => import("./Medspa"),
+  restaurant: () => import("./Restaurant"),
+  tech: () => import("./Tech"),
+  auto: () => import("./Auto"),
 };
 
 const VIEWS: Record<IndustryKey, ComponentType<ConceptProps>> = {
@@ -21,6 +26,11 @@ const VIEWS: Record<IndustryKey, ComponentType<ConceptProps>> = {
   electrical: dynamic(load.electrical),
   hvac: dynamic(load.hvac),
   landscaping: dynamic(load.landscaping),
+  dental: dynamic(load.dental),
+  medspa: dynamic(load.medspa),
+  restaurant: dynamic(load.restaurant),
+  tech: dynamic(load.tech),
+  auto: dynamic(load.auto),
 };
 
 export const loadConcept = (key: IndustryKey) => void load[key]();

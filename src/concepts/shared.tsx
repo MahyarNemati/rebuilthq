@@ -1,6 +1,7 @@
 "use client";
 
 import { createElement, useCallback, useRef, type ReactNode } from "react";
+import c from "./shared.module.css";
 
 // `full` is true only on the full screen page, where the concept owns the document outline.
 // Inside a frame on our own pages its headings become plain text, so they do not mix with ours.
@@ -23,6 +24,16 @@ export function useJump() {
     else target.scrollIntoView({ behavior });
   }, []);
   return { root, jump };
+}
+
+// A request nobody can answer isn't a request, so every "send" asks how to reach the person first.
+export function Reach({ button, className, onSend }: { button: string; className: string; onSend: () => void }) {
+  return (
+    <form className={c.reach} onSubmit={(e) => { e.preventDefault(); onSend(); }}>
+      <label>Your phone number<input type="tel" inputMode="tel" required pattern="[0-9 ()+.\-]{7,}" title="A phone number with at least seven digits" autoComplete="off" /></label>
+      <button className={className}>{button}</button>
+    </form>
+  );
 }
 
 export const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;

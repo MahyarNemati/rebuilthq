@@ -1,0 +1,10 @@
+.word { position: relative; display: inline-block; white-space: nowrap; }
+.word select { position: absolute; left: 0; top: 50%; width: 100%; height: 100%; min-height: 46px; transform: translateY(-50%); opacity: 0; cursor: pointer; font-size: 17px; }
+.word option { color: var(--ink); }
+.word:focus-within { outline: 3px solid var(--c-pop); outline-offset: 6px; border-radius: 12px; }
+.word:has(select:not(:focus-visible)):focus-within { outline: none; }
+.drop { display: inline-grid; place-items: center; width: 0.5em; height: 0.5em; margin-left: 0.16em; border-radius: 50%; background: var(--btn2-bg); color: var(--btn2-fg); vertical-align: 0.1em; transition: background-color 0.175s; }
+.drop svg { width: 46%; height: auto; }
+.word:hover .drop { background: var(--btn2-hover); }
+.rule { position: absolute; left: 0; right: 0; bottom: -0.02em; height: 0.055em; border-radius: 1em; background: currentColor; transform-origin: 0 50%; animation: rule 1s 0.5s var(--ease) both; }
+@keyframes rule { from { transform: scaleX(0); } }

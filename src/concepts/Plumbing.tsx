@@ -3,6 +3,7 @@
 import { Bricolage_Grotesque } from "next/font/google";
 import { useState } from "react";
 import { Head, useJump, type ConceptProps } from "./shared";
+import { openTimes, useNow } from "./time";
 import s from "./Plumbing.module.css";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"], axes: ["wdth"], display: "swap", preload: false });
@@ -17,7 +18,6 @@ const FIXTURES = [
   { key: "heater", label: "Water heater", sign: "There is no hot water", shut: "If it is leaking, the cold valve on top of the tank and the power or gas.", why: "Repairs are common until year ten. After that we price both options for you.", price: 180, urgent: true, pipe: `${STREET}V528H684V548` },
   { key: "washer", label: "Laundry", sign: "The drain backs up", shut: "Stop the machine. Leave the other taps off until the water goes down.", why: "The main drain is probably blocked. A camera shows us where.", price: 260, urgent: true, pipe: `${STREET}V528H478V562` },
 ];
-const TIMES = ["Today, 4 to 6", "Tomorrow, 8 to 10", "Thursday, 1 to 3"];
 
 function House({ active, onPick }: { active: number; onPick: (i: number) => void }) {
   const hit = (i: number) => ({ className: `${s.fixture} ${active === i ? s.on : ""}`, onClick: () => onPick(i) });
@@ -58,6 +58,7 @@ function House({ active, onPick }: { active: number; onPick: (i: number) => void
 
 export default function Plumbing({ name, full }: ConceptProps) {
   const { root, jump } = useJump();
+  const now = useNow();
   const [active, setActive] = useState(2);
   const [time, setTime] = useState<string | null>(null);
   const f = FIXTURES[active];
@@ -88,7 +89,7 @@ export default function Plumbing({ name, full }: ConceptProps) {
             ) : (
               <>
                 <p className={s.pickTime}>{f.urgent ? "Water on the floor? Call. If it can wait, pick a time." : "This one can wait. Pick a time."}</p>
-                <div className={s.times}>{TIMES.map((t) => <button key={t} onClick={() => setTime(t)}>{t}</button>)}</div>
+                <div className={s.times}>{openTimes(now, { starts: [8, 10, 13, 16, 18], length: 2, closed: [], lead: f.urgent ? 1 : 20, count: 3 }).map((t) => <button key={t} onClick={() => setTime(t)}>{t}</button>)}</div>
               </>
             )}
           </div>

@@ -1,9 +1,14 @@
 # Rebuilth
 
-> Rebuilth designs and builds websites and apps for law firms, renovation contractors, plumbers, electricians, heating and cooling companies and landscapers. We write, design and launch the site, set up the Google Business Profile and connect tracking for calls and forms. Clients own the domain, the site and every inquiry.
+> Rebuilth designs and builds websites and apps for law firms, dental clinics, med spas, restaurants, tech companies, auto repair shops, renovation contractors, plumbers, electricians, heating and cooling companies and landscapers. We write, design and launch the site, set up the Google Business Profile and connect tracking for calls and forms. Clients own the domain, the site and every inquiry.
 
 ## Industries
 - [Law firm websites](https://rebuilth.com/law-firm-websites)
+- [Dental websites](https://rebuilth.com/dental-websites)
+- [Med spa websites](https://rebuilth.com/med-spa-websites)
+- [Restaurant websites](https://rebuilth.com/restaurant-websites)
+- [Tech company websites](https://rebuilth.com/tech-company-websites)
+- [Auto repair websites](https://rebuilth.com/auto-repair-websites)
 - [Renovation contractor websites](https://rebuilth.com/renovation-contractor-websites)
 - [Plumber websites](https://rebuilth.com/plumber-websites)
 - [Electrician websites](https://rebuilth.com/electrician-websites)
@@ -13,9 +18,10 @@
 ## Services
 - [Websites](https://rebuilth.com/websites): writing, design, development, a page per service, Google Business Profile, ad landing pages
 - [Apps](https://rebuilth.com/apps): crew job apps, client portals, approvals and site diaries
+- [Pricing](https://rebuilth.com/pricing): three packages compared line by line. The price is given in writing after a free call
 
 ## Examples
-- [Concept projects](https://rebuilth.com/work): six working example websites. Rebuilth designed and built them as concept projects, not client work.
+- [Concept projects](https://rebuilth.com/work): eleven working example websites. Rebuilth designed and built them as concept projects, not client work.
 
 ## Getting started
 - [Book a free thirty minute call](https://rebuilth.com/book)

@@ -3,6 +3,7 @@
 import { Lexend } from "next/font/google";
 import { useId, useRef, useState, type PointerEvent } from "react";
 import { Head, useJump, type ConceptProps } from "./shared";
+import { openTimes, useNow } from "./time";
 import s from "./Hvac.module.css";
 
 const font = Lexend({ subsets: ["latin"], display: "swap", preload: false });
@@ -12,17 +13,17 @@ const MODES = {
   cold: {
     h1: "It should be warmer in there.", body: "No heat is an emergency for us too. We keep three slots open every winter day for furnaces that quit.",
     checkTitle: "Check these before you call", checks: ["Is the thermostat set to heat, and above the room temperature?", "Is the furnace switch on? It looks like a light switch, often near the stairs.", "Is the filter grey and furry? Take it out and try again."],
-    offer: "Furnace repair", price: "$129 to find the problem", slots: ["Today, 2 to 4", "Today, 4 to 6", "Tomorrow, 8 to 10"],
+    offer: "Furnace repair", price: "$129 to find the problem", slots: { starts: [8, 12, 16], length: 2, closed: [] as number[], lead: 1, count: 3 },
   },
   mild: {
     h1: "Nothing is broken. Good time to call.", body: "Spring and fall are when a tune up costs least and when we can come on the day you want.",
     checkTitle: "What we do in a tune up", checks: ["Clean the coils and the burner, change the filter.", "Measure the airflow in every room, not only at the unit.", "Tell you how many good years are left, in writing."],
-    offer: "Two visits a year", price: "$19 a month", slots: ["Tuesday morning", "Wednesday afternoon", "Saturday morning"],
+    offer: "Two visits a year", price: "$19 a month", slots: { starts: [9, 13], length: 3, closed: [0], lead: 40, count: 3 },
   },
   hot: {
     h1: "It should be cooler in there.", body: "On the hottest days we work until nine. Tell us if someone at home is very young, old or unwell and you go to the front.",
     checkTitle: "Check these before you call", checks: ["Is there ice on the pipe outside? Switch the system off and let it thaw.", "Is the outdoor unit buried in leaves or fluff? Clear a hand's width around it.", "Is the filter grey and furry? Take it out and try again."],
-    offer: "Air conditioning repair", price: "$129 to find the problem", slots: ["Today, 5 to 7", "Today, 7 to 9", "Tomorrow, 7 to 9"],
+    offer: "Air conditioning repair", price: "$129 to find the problem", slots: { starts: [7, 9, 13, 17, 19], length: 2, closed: [] as number[], lead: 1, count: 3 },
   },
 };
 
@@ -33,6 +34,7 @@ const point = (temp: number, r: number) => {
 
 export default function Hvac({ name, full }: ConceptProps) {
   const { root, jump } = useJump();
+  const now = useNow();
   const [temp, setTemp] = useState(18);
   const [slot, setSlot] = useState<string | null>(null);
   const dial = useRef<SVGSVGElement>(null);
@@ -84,7 +86,7 @@ export default function Hvac({ name, full }: ConceptProps) {
             <div className={s.offer}>
               <p className={s.offerName}>{m.offer}</p><p>{m.price}</p>
               {slot ? <p className={s.done} role="status">{slot} is held for you. This is a demo, so no one is really on the way.</p>
-                : <div className={s.slots}>{m.slots.map((t) => <button key={t} onClick={() => setSlot(t)}>{t}</button>)}</div>}
+                : <div className={s.slots}>{openTimes(now, m.slots).map((t) => <button key={t} onClick={() => setSlot(t)}>{t}</button>)}</div>}
             </div>
           </div>
         </div>

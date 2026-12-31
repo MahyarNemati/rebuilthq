@@ -1,0 +1,9 @@
+.shot { position: relative; display: block; container-type: inline-size; }
+.shot img { display: block; width: 100%; height: auto; }
+.name {
+  --x: var(--px); --y: var(--py); --h: var(--ph); --s: var(--ps);
+  position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); max-width: 46cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: calc(var(--s) * 1cqw); line-height: calc(var(--h) * 1cqw); text-align: left;
+}
+.desk .name { --x: var(--dx); --y: var(--dy); --h: var(--dh); --s: var(--ds); }
+@media (min-width: 1000px) { .both .name { --x: var(--dx); --y: var(--dy); --h: var(--dh); --s: var(--ds); } }

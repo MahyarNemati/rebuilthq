@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { attributionLines, BookingSchema, industryName } from "@/lib/forms";
+import { attributionLines, BookingSchema, withTrade, workName } from "@/lib/forms";
 import { CALL, openSlots } from "@/lib/hours";
 import { callInvite } from "@/lib/ics";
 import { alertOwner, delivered, sendMail } from "@/lib/mail";
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
   let id: string;
   try {
-    id = await createBooking({ ...b, start: start.toISOString(), minutes: CALL.minutes });
+    id = await createBooking({ ...b, notes: withTrade(b, b.notes, 2000), start: start.toISOString(), minutes: CALL.minutes });
   } catch (err) {
     const code = err instanceof StoreError ? err.code : "unknown";
     if (code === "slot_taken" || code === "bad_time") return fail(409, "slot_taken", "Someone just took that time. Pick another one.");
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       `Call booked: ${b.business || b.name}, ${show(start, CALL.timezone)}`,
       [
         `When: ${show(start, CALL.timezone)}`, `Their time: ${show(start, zone)}`, `Name: ${b.name}`, `Business: ${b.business || "Not given"}`,
-        `Industry: ${industryName(b.industry)}`, `Phone: ${b.phone}`, `Email: ${b.email}`, `Notes: ${b.notes || "None"}`, ...attributionLines(b.attribution),
+        `Industry: ${workName(b)}`, `Phone: ${b.phone}`, `Email: ${b.email}`, `Notes: ${b.notes || "None"}`, ...attributionLines(b.attribution),
       ].join("\n"),
       b.email
     ),

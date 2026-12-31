@@ -20,6 +20,7 @@ export const LeadSchema = z.object({
   email: z.union([z.literal(""), z.email().max(254)]).optional().default(""),
   phone: phone.optional().default(""),
   industry,
+  trade: line(80).optional().default(""), // what they typed after choosing "Something else"
   message: text(3000).optional().default(""),
   source: line(60).optional().default(""),
   attribution,
@@ -33,11 +34,17 @@ export const BookingSchema = z.object({
   phone: phone.refine((s) => digits(s) >= 7, "phone"),
   business: line(160).optional().default(""),
   industry,
+  trade: line(80).optional().default(""), // what they typed after choosing "Something else"
   notes: text(2000).optional().default(""),
   timezone: line(60).optional().default(""),
   attribution,
   website2: z.string().optional().default(""),
 });
 
-export const industryName = (key: string) => INDUSTRIES.find((i) => i.key === key)?.name ?? (key === "other" ? "Something else" : "Not given");
+const industryName = (key: string) => INDUSTRIES.find((i) => i.key === key)?.name ?? (key === "other" ? "Something else" : "Not given");
+type Work = { industry: string; trade: string };
+const otherTrade = (w: Work) => (w.industry === "other" ? w.trade : "");
+export const workName = (w: Work) => industryName(w.industry) + (otherTrade(w) ? `: ${otherTrade(w)}` : "");
+// The database has no column for a typed trade, so it is kept as the first line of the message.
+export const withTrade = (w: Work, message: string, max: number) => (otherTrade(w) ? `What they do: ${otherTrade(w)}\n${message}`.trim().slice(0, max) : message);
 export const attributionLines = (a: Record<string, string>) => Object.entries(a).map(([k, v]) => `${k}: ${v}`);

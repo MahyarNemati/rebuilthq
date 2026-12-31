@@ -10,16 +10,16 @@ npm ci
 npm run dev
 ```
 
-The site runs without any settings. `/book` then shows a message form in place of the calendar. Copy `.env.example`
+The site runs without any settings. `/book` then asks for a call one question at a time, without the calendar. Copy `.env.example`
 to `.env.local` to turn the rest on. This repository is public, so never commit a real value.
 
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
-| `src/lib/industries.ts` | All copy for the six industry pages |
+| `src/lib/industries.ts` | All copy for the industry pages |
 | `src/lib/hours.ts` | Days, hours, notice period and days off for bookings |
-| `src/concepts/` | The six concept websites |
+| `src/concepts/` | The concept websites |
 | `src/apps/` | The three demo apps |
 | `src/app/(site)/` | Public pages |
 | `src/app/start/` | Landing pages for ads, hidden from search |

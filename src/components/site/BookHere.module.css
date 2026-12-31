@@ -1,0 +1,10 @@
+.section { position: relative; overflow: hidden; }
+.leg { position: absolute; right: -4%; bottom: 0; width: 62%; height: 100%; fill: #2443d3; }
+.split { position: relative; display: grid; gap: 30px; align-items: center; }
+.split > * { min-width: 0; }
+.big { font-weight: 700; font-size: clamp(2.1rem, 5.2vw, 4.75rem); line-height: 1.03; letter-spacing: -0.03em; }
+.words p { margin-top: 18px; max-width: 26em; }
+.words a { margin-top: 24px; }
+.words .hint { margin-top: 14px; font-size: 1rem; }
+.split > :last-child { justify-self: end; max-width: 560px; }
+@media (min-width: 900px) { .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 88px); } }

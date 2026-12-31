@@ -13,7 +13,7 @@ export default function Privacy() {
         <div className="prose">
           <h2 className="t3">What we keep</h2>
           <ul>
-            <li>When you book a call: your name, phone, email, business, industry, notes, timezone and the time you chose.</li>
+            <li>When you book a call: your name, phone, email, business, industry, notes, timezone and the time you chose. If you add them, the sites, colours and package you picked are sent with it.</li>
             <li>When you send a message: what you wrote and how to reach you.</li>
             <li>With either one: the ad or link that brought you here, if there was one. Your browser holds this for the visit only, and we see it only if you send a form.</li>
           </ul>

@@ -2,7 +2,7 @@
 // search, which pages the site needs, which app helps), so these are not template pages
 // with the trade name swapped. Keep it that way when adding a new one.
 
-export type IndustryKey = "law" | "renovation" | "plumbing" | "electrical" | "hvac" | "landscaping";
+export type IndustryKey = "law" | "renovation" | "plumbing" | "electrical" | "hvac" | "landscaping" | "dental" | "medspa" | "restaurant" | "tech" | "auto";
 
 export type Industry = {
   key: IndustryKey;
@@ -32,7 +32,7 @@ export const INDUSTRIES: Industry[] = [
     line: "Pages that answer a frightened person's first question.",
     meta: {
       title: "Law Firm Website Design for Attorneys | Rebuilth",
-      description: "Law firm websites written, designed and launched for you, with a page for each practice area, client intake and attorney advertising rules in mind. See a live example.",
+      description: "Law firm websites written, designed and launched for you, with a page for each practice area, client intake and attorney advertising rules in mind.",
     },
     h1: "Law firm websites that answer the first question.",
     sub: "People look for a lawyer on one of the worst days of their life. We write, design and launch a site that tells them what to do next, then makes it easy to reach you.",
@@ -79,6 +79,276 @@ export const INDUSTRIES: Industry[] = [
     ],
   },
   {
+    key: "dental",
+    slug: "dental-websites",
+    name: "Dental clinics",
+    tab: "Dental",
+    noun: "dental clinic",
+    line: "Tell a nervous person what it is, what it costs and when you can see them.",
+    meta: {
+      title: "Dental Website Design for Clinics | Rebuilth",
+      description: "Dental websites that answer pain, cost and fear before the first call, with a page per treatment and online booking.",
+    },
+    h1: "Dental websites for people who have been putting it off.",
+    sub: "Most new patients arrive worried about the pain, the bill or both. We build sites that answer those two questions plainly, then offer a time.",
+    ad: {
+      h1: "A dental website that fills the chairs you have open.",
+      sub: "Treatment pages, plain prices and booking that knows the difference between a toothache and a cleaning.",
+      points: ["A page for every treatment you want more of", "Urgent and routine visits booked separately", "You own the domain, the site and every inquiry"],
+    },
+    before: {
+      title: "What a patient does before they book",
+      items: [
+        { t: "They wait, then it hurts", b: "People put off the dentist until a tooth decides for them. A page that says how urgent it is, and what helps tonight, is the first one they trust." },
+        { t: "They worry about the bill", b: "Dental prices feel like a secret. A starting price, and what a typical plan leaves for the patient to pay, removes the biggest reason to keep waiting." },
+        { t: "They look for a kind face", b: "Fear is common and rarely mentioned. Say how you numb, whether you stop when asked and who they'll meet. It does more than a photo of the chair." },
+        { t: "They book at night", b: "Phones are off when people finally decide. Real open times on the page turn that decision into an appointment before they change their mind." },
+      ],
+    },
+    searches: {
+      title: "The searches your site should answer",
+      intro: "Someone in pain and someone choosing implants need different pages. Each of these deserves its own.",
+      rows: [
+        { q: "tooth hurts when I bite down", page: "Emergency visits", job: "Say how urgent it is, then show today's open times", win: "A same day patient" },
+        { q: "dental implant cost", page: "Dental implants", job: "Explain the stages, the price of each and how to spread it", win: "An implant consultation" },
+        { q: "dentist for nervous adults", page: "Nervous patients", job: "Describe the first visit minute by minute", win: "A patient who stays for years" },
+        { q: "how much is a cleaning without insurance", page: "Prices", job: "One table, no phone call needed", win: "A new patient cleaning" },
+        { q: "clear aligners for crowded teeth", page: "Clear aligners", job: "Show who they suit and who they don't", win: "An aligner consultation" },
+      ],
+    },
+    feature: {
+      title: "Try it: point to the tooth that hurts",
+      body: "Press a tooth and say what it feels like. The clinic tells you how soon to come in, what helps tonight and what you'd pay with your own coverage, then offers real open times.",
+    },
+    app: {
+      title: "Fewer empty chairs, fewer phone calls",
+      body: "Most calls to a front desk are about moving a visit. A small app lets patients do it themselves and offers the gap to someone who's waiting.",
+      points: ["Patients move their own visit from their phone", "Aftercare for each day, not one sheet of paper", "A waiting list that fills a cancelled hour"],
+    },
+    faqs: [
+      { q: "Can patients book straight into our practice software?", a: "Often, yes. It depends on the system you use and what it allows. We check that before we quote, and if a direct link isn't possible we build a request form your desk confirms." },
+      { q: "How do you handle health information in forms?", a: "We keep the public forms short and ask only for what's needed to book. Anything medical belongs in a system built for it, so we connect to yours or recommend one, with the privacy law where you practice in mind." },
+      { q: "Should we publish prices?", a: "We recommend starting prices with a note on what changes them. Patients who can see a number call with better questions, and your desk spends less time on the phone." },
+      { q: "Can we show before and after photos?", a: "Where your regulator allows it and the patient has agreed in writing. We design the page so photos can be added, labeled and removed easily." },
+    ],
+  },
+  {
+    key: "medspa",
+    slug: "med-spa-websites",
+    name: "Med spas",
+    tab: "Med spa",
+    noun: "med spa",
+    line: "Sell the right treatment at the right time, not the biggest menu.",
+    meta: {
+      title: "Med Spa Website Design for Aesthetic Clinics | Rebuilth",
+      description: "Med spa websites with honest treatment pages, downtime, prices and online booking. Try a live example that plans treatments backward from a date.",
+    },
+    h1: "Med spa websites that know when the wedding is.",
+    sub: "New med spas keep opening, and most of their menus look the same. We build sites that help a client choose well, plan the timing and come back.",
+    ad: {
+      h1: "A med spa website that books the right treatment.",
+      sub: "Clear treatment pages, real downtime and online booking that turns first visits into plans.",
+      points: ["Treatment pages in plain words, with downtime and price", "Booking and memberships on the site", "You own the domain, the site and every inquiry"],
+    },
+    before: {
+      title: "What a client wants to know first",
+      items: [
+        { t: "Will I look like myself?", b: "The biggest fear is looking done. Say how you decide on an amount, what you refuse to do and who holds the needle, with their training." },
+        { t: "How long will I look red?", b: "Downtime decides the booking. A clear answer for each treatment, in days, saves a bad surprise the week before something important." },
+        { t: "What does it cost?", b: "Hidden prices send people to the clinic that shows them. A starting price per treatment, and what a full course adds up to, is enough." },
+        { t: "When should I start?", b: "Most good results need weeks. A site that counts back from the date sells a plan, and a plan brings the client back." },
+      ],
+    },
+    searches: {
+      title: "The searches your site should answer",
+      intro: "People research for weeks before they book. Meet them with answers, one treatment per page.",
+      rows: [
+        { q: "how long before a wedding should I get botox", page: "Event planning", job: "Count back from the date and offer the first visit", win: "A client with a full plan" },
+        { q: "chemical peel downtime", page: "Peels", job: "Show day by day what to expect", win: "A peel booking" },
+        { q: "microneedling price", page: "Microneedling", job: "One visit, a full course and what each includes", win: "A course of three" },
+        { q: "laser hair removal how many sessions", page: "Laser hair removal", job: "Explain the spacing and why it can't be rushed", win: "A six visit package" },
+        { q: "first time filler what to ask", page: "First visit", job: "List the questions, then answer them yourself", win: "A first consultation" },
+      ],
+    },
+    feature: {
+      title: "Try it: start with the date",
+      body: "Pick the day you want to look your best. The studio works backward, shows which treatments still have time and removes the ones that aren't safe for you.",
+    },
+    app: {
+      title: "A plan clients can follow between visits",
+      body: "Results depend on what happens at home. An app for your clients keeps the next visit, the aftercare and the questions in one place.",
+      points: ["Aftercare for today, not a leaflet", "The next visit booked at the right interval", "Questions to the nurse in one thread"],
+    },
+    faqs: [
+      { q: "Do you know the advertising rules for treatments?", a: "We write with them in mind: no promised results, no pressure, and brand names only where they're allowed. The rules differ by state and province, so nothing goes live without your approval and your medical director's." },
+      { q: "Can clients buy a package or membership online?", a: "Yes. They can pay a deposit, buy a course or join a membership by card. Treatments that need an assessment stay behind a consultation." },
+      { q: "Will it work with our booking system?", a: "Usually. We check what your current system allows and tell you before we quote if something can't be connected." },
+      { q: "We only have a few client photos. Is that a problem?", a: "No. A few honest photos with the treatment, the number of visits and the time between them do more than a wall of close ups." },
+    ],
+  },
+  {
+    key: "restaurant",
+    slug: "restaurant-websites",
+    name: "Restaurants",
+    tab: "Restaurants",
+    noun: "restaurant",
+    line: "The menu, the hours and a table, before they open another app.",
+    meta: {
+      title: "Restaurant Website Design and Booking | Rebuilth",
+      description: "Restaurant websites with a menu people can read on a phone, table booking and direct orders. Try a live example that answers every diet at the table.",
+    },
+    h1: "Restaurant websites that settle where to eat.",
+    sub: "Someone is standing on a sidewalk with a phone and three hungry friends. We build sites that give them the menu, the answer about the nut allergy and a table.",
+    ad: {
+      h1: "A restaurant website that books tables and takes orders.",
+      sub: "A real menu, your own booking and direct orders, on a page that opens fast on a phone.",
+      points: ["A menu you can change in a minute", "Bookings and orders that come straight to you", "You own the domain, the site and every inquiry"],
+    },
+    before: {
+      title: "How a table gets decided",
+      items: [
+        { t: "They want the menu, not a file", b: "A PDF on a phone means pinching and squinting. A menu that is part of the page can be read, searched, translated and found on Google." },
+        { t: "One person has an allergy", b: "Groups choose the place that can answer for everyone. If your site shows what each guest can eat, you're the easy choice." },
+        { t: "They check if you're open", b: "Holiday hours that are wrong cost you the visit and the next one. Hours should live in one place and match your Google profile." },
+        { t: "They book late", b: "Many tables are booked the same day or the day before. Show what's open tonight, and let people cancel without calling." },
+      ],
+    },
+    searches: {
+      title: "The searches your site should answer",
+      intro: "People don't search for a restaurant. They search for tonight's situation.",
+      rows: [
+        { q: "gluten free pasta near me", page: "Menu by diet", job: "Show the dishes, and how the kitchen keeps them apart", win: "A table of four" },
+        { q: "restaurants open now", page: "Hours and tonight", job: "Say if you're open, until when, and what's still free", win: "A walk in tonight" },
+        { q: "private dining room for 20", page: "Private dining", job: "Photos, set menus, a price per person and open dates", win: "A booked event" },
+        { q: "order takeout direct", page: "Takeout", job: "Your own order page, with a pickup time", win: "An order with no app fee" },
+        { q: "office lunch catering", page: "Catering", job: "Trays by headcount, with how early to order", win: "A weekly catering client" },
+      ],
+    },
+    feature: {
+      title: "Try it: seat your friends",
+      body: "Add the people coming and what each of them can't eat. The menu answers for the whole table, and the booking carries the note to the kitchen.",
+    },
+    app: {
+      title: "Tonight's book, on the host's phone",
+      body: "Paper books and sticky notes go wrong at seven thirty. A small app shows who is coming, who is late and who can't have nuts.",
+      points: ["Allergies shown before the table sits down", "A waiting list that texts people when it's time", "Take a dish off the menu everywhere at once"],
+    },
+    faqs: [
+      { q: "Can we change the menu ourselves?", a: "Yes. Dishes, prices, allergens and sold out items are fields you edit on a phone. The change shows on the site right away." },
+      { q: "We use OpenTable, Resy or Toast. Do we have to leave?", a: "No. We can place your current booking or ordering on the site. If the fees bother you, we'll show you what your own version would take." },
+      { q: "Can we take takeout orders without a delivery app?", a: "Yes. People order and pay on your page and pick a time. You can keep the delivery apps for new customers and send regulars to your own page." },
+      { q: "Is the allergy information safe to rely on?", a: "The page shows what you enter for each dish and always tells guests to speak with staff. Your kitchen stays responsible for what's in the food, so we make the information easy to keep current." },
+    ],
+  },
+  {
+    key: "tech",
+    slug: "tech-company-websites",
+    name: "Tech companies",
+    tab: "Tech",
+    noun: "tech company",
+    line: "Let people use the product before you ask for a meeting.",
+    meta: {
+      title: "Website Design for Tech and SaaS Companies | Rebuilth",
+      description: "Websites for software and tech companies that say what the product does, show it working and publish the price. Try a live example you can use on your own data.",
+    },
+    h1: "Tech company websites that show the product working.",
+    sub: "Buyers read three sites in ten minutes and can't tell them apart. We build ones that say what you do in a sentence and let people try it on the spot.",
+    ad: {
+      h1: "A website for your tech company that people understand.",
+      sub: "A clear first sentence, a product they can touch and a price they can find.",
+      points: ["We interview your team and your customers, then write it", "A working piece of your product on the homepage", "You own the domain, the site and every inquiry"],
+    },
+    before: {
+      title: "What a buyer does before they book a demo",
+      items: [
+        { t: "They try to work out what you do", b: "“An intelligent platform for modern teams” could be anything. The first line should name the job, who has it and what changes." },
+        { t: "They look for proof it works", b: "A video is a claim. Something they can press, with their own numbers or their own file, is proof." },
+        { t: "They hunt for the price", b: "When there's no price, people assume it's too high and leave quietly. A range or a calculator keeps the right ones reading." },
+        { t: "They forward it to someone", b: "The person who finds you rarely signs. Give them a security page, an integrations page and one short page they can send to their boss." },
+      ],
+    },
+    searches: {
+      title: "The searches your site should answer",
+      intro: "Buyers search for the problem first and the category later. AI assistants quote whoever explained it best.",
+      rows: [
+        { q: "how to remove duplicate customers in a spreadsheet", page: "Free tool", job: "Solve it on the page, then mention the product", win: "A trial with real data" },
+        { q: "best alternative to our current software", page: "Honest comparison", job: "Say who each one suits, including when it isn't you", win: "A buyer ready to switch" },
+        { q: "does it work with Salesforce", page: "Integrations", job: "One page for each, with what syncs and how often", win: "A qualified demo" },
+        { q: "software pricing per user", page: "Pricing", job: "Show the number, or a calculator that does", win: "A signup without a call" },
+        { q: "is my data safe with this vendor", page: "Security", job: "Plain answers, with documents to download", win: "A yes from their IT team" },
+      ],
+    },
+    feature: {
+      title: "Try it: clean a real customer list",
+      body: "This company sells one thing, finding duplicate customers, so the homepage does it. Edit the sample or paste your own list. It runs in your browser and gives you the clean file.",
+    },
+    app: {
+      title: "See which customers need a call today",
+      body: "Churn rarely comes as a surprise to everyone. A small internal app puts the quiet accounts, the open problems and the renewals on one screen.",
+      points: ["Accounts sorted by who needs attention", "The reason next to the name, not a score", "The next step assigned before the meeting ends"],
+    },
+    faqs: [
+      { q: "Can you build with the tools our team already uses?", a: "Yes. If your marketing team needs to publish without engineers, we set up editing for them. If your engineers want the code in your own repository, it goes there." },
+      { q: "Our product is hard to explain. Can you write it?", a: "Yes, and that's most of the work. We interview your team and, if you agree, a few customers. The words usually come from the customers." },
+      { q: "Can part of our product run on the site?", a: "Often. We pick the smallest useful piece, limit what it can touch and keep it separate from your live systems. Your engineers review it before launch." },
+      { q: "Do you work with IT services and agencies too?", a: "Yes. For service firms the proof is different: response times, who answers, what a month includes and what it costs for a team of a given size." },
+    ],
+  },
+  {
+    key: "auto",
+    slug: "auto-repair-websites",
+    name: "Auto repair",
+    tab: "Auto repair",
+    noun: "auto repair shop",
+    line: "Name the noise and the price, and the car comes to you.",
+    meta: {
+      title: "Auto Repair Shop Website Design | Rebuilth",
+      description: "Websites for auto repair shops that explain the problem, show fair prices and book the drop off. Try a live example where you match the sound your car makes.",
+    },
+    h1: "Auto repair websites for people who expect to be ripped off.",
+    sub: "Drivers arrive suspicious. We build sites that explain the likely problem, show the price before the visit and book the drop off, so trust starts before the keys change hands.",
+    ad: {
+      h1: "A website for your repair shop that earns the first visit.",
+      sub: "Clear prices, honest explanations and online drop off for the jobs you want more of.",
+      points: ["A page for every repair, with a price range", "Drop off times booked online", "You own the domain, the site and every inquiry"],
+    },
+    before: {
+      title: "What a driver does before they pick a shop",
+      items: [
+        { t: "They describe a noise", b: "Nobody searches for a wheel bearing. They search for “humming that gets louder with speed.” Pages written that way bring in people your competitors miss." },
+        { t: "They ask if it's safe to drive", b: "It's the first question and it's rarely answered. A plain yes, no or not far earns more trust than a coupon." },
+        { t: "They check the price twice", b: "A range for the common jobs, with parts and labor shown apart, makes the estimate at the counter feel fair." },
+        { t: "They need the car tomorrow", b: "Say how long it takes, whether you have a loaner and when they can leave the key. Those three lines decide it for people who work." },
+      ],
+    },
+    searches: {
+      title: "The searches your site should answer",
+      intro: "Symptoms come first, repairs second. Your site needs both.",
+      rows: [
+        { q: "squealing when I brake", page: "Brakes", job: "Explain what it means and how long they have", win: "A brake job" },
+        { q: "check engine light on what to do", page: "Warning lights", job: "Steady or flashing, and what each one costs to read", win: "A diagnostic visit" },
+        { q: "is it safe to drive with a bad wheel bearing", page: "Wheels and bearings", job: "Answer it in the first line", win: "A tow to your shop" },
+        { q: "oil change near me open saturday", page: "Oil and service", job: "Price, hours and a time to come in", win: "A regular customer" },
+        { q: "mechanic second opinion", page: "Second opinions", job: "Say what you check and that you'll put it in writing", win: "The repair another shop quoted" },
+      ],
+    },
+    feature: {
+      title: "Try it: play the noise your car makes",
+      body: "Press a sound and say when you hear it. The shop tells you the likely cause, whether to keep driving and what it costs for your kind of car.",
+    },
+    app: {
+      title: "Approvals without the phone tag",
+      body: "Cars sit on lifts while someone tries to reach the owner. An app sends the finding with a photo and a price, and gets a yes or no in minutes.",
+      points: ["Each finding with a photo and a plain reason", "The driver approves the work line by line", "A written record of who agreed to what"],
+    },
+    faqs: [
+      { q: "Won't prices on the site scare people off?", a: "Ranges bring in the people you want. Those who only want the cheapest will call around anyway, and the rest are relieved that someone finally said a number." },
+      { q: "Can people book a drop off online?", a: "Yes. You choose the hours, how many cars a day and which jobs can be booked. Bigger problems go to a diagnostic visit first." },
+      { q: "We have no website, only a Google listing. Where do we start?", a: "With five pages: what you fix, prices, hours and location, warning signs and a way to book. We connect your listing on the same day." },
+      { q: "Does it connect to our shop software?", a: "In many cases. We check what your system allows before we quote, and tell you plainly if something has to stay separate." },
+    ],
+  },
+  {
     key: "renovation",
     slug: "renovation-contractor-websites",
     name: "Renovation",
@@ -86,8 +356,8 @@ export const INDUSTRIES: Industry[] = [
     noun: "renovation company",
     line: "Let homeowners picture the job and the price before the site visit.",
     meta: {
-      title: "Website Design for Renovation and Remodeling Contractors | Rebuilth",
-      description: "Websites for renovation contractors with project galleries, budget estimators and a client app for approvals. Try a live kitchen planner built for a renovation company.",
+      title: "Website Design for Renovation Contractors | Rebuilth",
+      description: "Websites for renovation and remodeling contractors with project galleries, budget estimators and a client app for approvals. Try a live kitchen planner.",
     },
     h1: "Renovation websites that sell the job before the site visit.",
     sub: "A renovation is a long, expensive decision. We build sites that show your work properly, set the budget early and send you homeowners who are ready to talk.",
@@ -303,7 +573,7 @@ export const INDUSTRIES: Industry[] = [
     line: "Show the garden in October, not only in June.",
     meta: {
       title: "Landscaping Website Design for Design and Build Firms | Rebuilth",
-      description: "Websites for landscapers and garden designers that show projects through the seasons, separate design from maintenance and book spring early. Try a live example.",
+      description: "Websites for landscapers and garden designers that show projects through the seasons, separate design from maintenance and book spring early. See an example.",
     },
     h1: "Landscaping websites that sell every season.",
     sub: "Your best work changes every month. We build sites that show it, split design projects from weekly maintenance and start filling spring while it's still snowing.",
@@ -361,6 +631,31 @@ export const CONCEPTS: Record<IndustryKey, { name: string; domain: string; what:
     name: "Halden & Osei", domain: "haldenosei.example",
     what: "A two partner firm covering injury, family, estates and criminal defense.",
     why: "The homepage is a question, set in a Clarendon typeface borrowed from old legal notices. No gavel, no columns, no skyline.",
+  },
+  dental: {
+    name: "Plumcourt Dental", domain: "plumcourtdental.example",
+    what: "A neighborhood dental clinic with two dentists and same day visits.",
+    why: "Pain, cost and fear keep people away. The page takes them in that order, starting with the tooth.",
+  },
+  medspa: {
+    name: "Ondine Skin Studio", domain: "ondineskin.example",
+    what: "A med spa led by a nurse practitioner, with a short list of treatments.",
+    why: "Booking the wrong thing too late is the usual regret, so the site starts with the date and says no when it should.",
+  },
+  restaurant: {
+    name: "Robin & Rye", domain: "robinandrye.example",
+    what: "A forty seat neighborhood restaurant with a short menu.",
+    why: "Groups pick the place that can feed everyone. The table is drawn first and the menu answers to it.",
+  },
+  tech: {
+    name: "Samefold", domain: "samefold.example",
+    what: "Software that finds and merges duplicate customers.",
+    why: "No video and no meeting. The homepage is the product, and it works on your own list.",
+  },
+  auto: {
+    name: "Ninepin Auto", domain: "ninepinauto.example",
+    what: "A four bay repair shop that explains the bill.",
+    why: "Drivers know the sound, not the part. So the site plays the sounds and works back to the price.",
   },
   renovation: {
     name: "Brae & Joist", domain: "braejoist.example",

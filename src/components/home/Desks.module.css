@@ -1,0 +1,52 @@
+/* Everything that moves here moves by transform or clip-path, so nothing on the page is laid out again while it does.
+   The desks are stacked on a phone, with two columns of slips, and stand side by side with three columns on a wide screen. */
+.section { background: var(--wash); overflow-x: clip; }
+.top { display: grid; gap: 24px; }
+.say { display: grid; gap: 14px; }
+.short { display: grid; gap: 12px; font-weight: 500; line-height: 1.4; }
+.short li { display: flex; gap: 10px; }
+.play { min-width: 0; }
+.seg { display: grid; }
+.reasons { display: none; }
+
+.desk { position: relative; height: 542px; margin-top: 14px; }
+.yours, .ours { position: absolute; left: 0; right: 0; transition: clip-path 0.8s var(--ease); }
+.yours { top: 0; height: 474px; background: #d6dffb; clip-path: inset(0 0 312px 0 round 24px); }
+.ours { top: 172px; height: 370px; background: #c5d1fa; clip-path: inset(0 round 24px); }
+.desk[data-alone="true"] .yours { clip-path: inset(0 round 24px); }
+.desk[data-alone="true"] .ours { clip-path: inset(312px 0 0 0 round 24px); }
+.yoursName, .oursName { position: absolute; left: 5%; transition: transform 0.8s var(--ease); }
+.yoursName { top: 15px; }
+.oursName { top: 187px; }
+.desk[data-alone="true"] .oursName { transform: translateY(311px); }
+.free { display: none; }
+.desk li {
+  --x: calc(8.85% + var(--c2) * 103.54%); --y: calc(56px + var(--r2) * 51px); /* a share of the slip's own width, then pixels */
+  position: absolute; left: 0; top: 0; width: 45.2%; height: 45px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px;
+  background: #fff; font-weight: 600; font-size: 0.906rem; line-height: 1.2; transform: translate(var(--x), var(--y)) rotate(var(--turn)); box-shadow: 0 6px 16px -8px rgba(13, 27, 62, 0.4);
+  transition: transform 0.8s var(--ease), background-color 0.5s, color 0.5s;
+}
+.desk li[data-desk="yours"] { background: var(--ink); color: #fff; }
+.desk li[data-desk="ours"] { --y: calc(226px + var(--r2) * 51px); background: var(--theme); color: #fff; }
+@media (max-width: 359px) { .desk li { padding: 0 8px; font-size: 0.8125rem; } }
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px clamp(28px, 5vw, 64px); }
+  .play { grid-column: 2; grid-row: 1 / span 2; }
+  .short { align-self: start; }
+}
+@media (min-width: 1000px) {
+  .say { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 88px); align-items: end; }
+  .short { display: none; }
+  .seg { display: inline-grid; }
+  .reasons { display: grid; margin-top: 48px; }
+  .desk { height: 446px; margin-top: 20px; }
+  .yours, .ours, .desk[data-alone="true"] .yours, .desk[data-alone="true"] .ours { top: 0; height: 100%; clip-path: inset(0 round 28px); }
+  .yours { right: auto; width: 49%; } .ours { left: auto; width: 49%; }
+  .yoursName, .oursName, .desk[data-alone="true"] .oursName { left: 1.9%; top: 24px; transform: none; }
+  .oursName, .desk[data-alone="true"] .oursName { left: 52.9%; }
+  .free { display: block; position: absolute; left: 1.9%; bottom: 28px; width: 40%; font-weight: 650; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; transition: opacity 0.6s 0.5s; }
+  .desk[data-alone="true"] .free { opacity: 0; transition-delay: 0s; }
+  .desk li, .desk li[data-desk="ours"] { --x: calc(11.64% + var(--c3) * 106.16%); --y: calc(72px + var(--r3) * 72px); width: 14.6%; height: 62px; font-size: clamp(0.8125rem, 1.05vw, 0.9375rem); }
+  .desk li[data-desk="ours"] { --x: calc(360.96% + var(--c3) * 106.16%); }
+}

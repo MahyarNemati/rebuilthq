@@ -99,8 +99,8 @@ export default function Law({ name, full }: ConceptProps) {
             <p className={s.sent} role="status">On a real site, this would now be on the lawyer&apos;s phone. This is a demo, so nothing was sent.</p>
           ) : (
             <form className={s.form} onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-              <label>What happened<input key={open} defaultValue={`${SITUATIONS[open].q}.`} autoComplete="off" /></label>
-              <label>Phone number<input inputMode="tel" placeholder="(416) 555 0142" autoComplete="off" /></label>
+              <label>What happened<input key={open} required defaultValue={`${SITUATIONS[open].q}.`} autoComplete="off" /></label>
+              <label>Phone number<input type="tel" inputMode="tel" required pattern="[0-9 ()+.\-]{7,}" title="A phone number with at least seven digits" placeholder="(416) 555 0142" autoComplete="off" /></label>
               <button className={s.solid}>Ask for a call</button>
             </form>
           )}

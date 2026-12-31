@@ -1,20 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Question } from "@/lib/faqs";
 import { INDUSTRIES, type IndustryKey } from "@/lib/industries";
+import { Asks } from "./Asks";
 
-export function Faq({ title = "Questions people ask", items }: { title?: string; items: { q: string; a: string }[] }) {
+export function Faq({ title = "Ask us anything", items, wash = false }: { title?: string; items: Question[]; wash?: boolean }) {
   return (
-    <section className="band band-top">
-      <div className="wrap grid12">
-        <h2 className="t2 c5">{title}</h2>
-        <div className="c7 faq">
-          {items.map((f, i) => (
-            <details key={f.q} name="faq" open={i === 0}>
-              <summary><span className="t3">{f.q}</span></summary>
-              <p className="copy">{f.a}</p>
-            </details>
-          ))}
-        </div>
+    <section id="faq" className="band" style={wash ? { background: "var(--wash)" } : undefined}>
+      <div className="wrap">
+        <h2 className="t2">{title}</h2>
+        <p className="lead soft" style={{ margin: "10px 0 clamp(28px, 3vw, 44px)" }}>Press a question and the answer opens.</p>
+        <Asks items={items} />
       </div>
     </section>
   );
@@ -48,24 +44,6 @@ export function IndustryIndex({ except, title, intro }: { except?: IndustryKey; 
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export const STEPS = [
-  { t: "A call", b: "Thirty minutes. You talk about your customers and the jobs you want more of. We ask what your current site is failing to do." },
-  { t: "A written plan", b: "Every page, every feature and one price, on paper. Nothing starts until you say yes to it." },
-  { t: "A working draft", b: "You open a real site on your own phone, not a picture of one. Tell us what's wrong and we change it." },
-  { t: "Launch", b: "We connect your domain, set up your Google Business Profile, test every form and turn on tracking for calls and messages." },
-];
-
-export function Steps({ title }: { title: string }) {
-  return (
-    <section className="band band-top">
-      <div className="wrap">
-        <h2 className="t2 sec-head">{title}</h2>
-        <ol className="steps">{STEPS.map((s, i) => <li key={s.t}><span className="steps-n" aria-hidden="true">{i + 1}</span><h3 className="t3">{s.t}</h3><p className="copy">{s.b}</p></li>)}</ol>
       </div>
     </section>
   );

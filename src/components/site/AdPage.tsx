@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { BookingQuestions } from "./BookingQuestions";
 import { WorkShot } from "./WorkShot";
-import { LeadForm } from "./LeadForm";
 import type { IndustryKey } from "@/lib/industries";
 
 export function AdPage({ h1, sub, points, industry, source }: { h1: string; sub: string; points: string[]; industry?: IndustryKey; source: string }) {
@@ -8,7 +8,7 @@ export function AdPage({ h1, sub, points, industry, source }: { h1: string; sub:
     <>
       <section className="ad-hero"><div className="wrap grid12">
         <div className="c6 stack" style={{ gap: 28 }}><h1 className="t1">{h1}</h1><p className="lead">{sub}</p><ul className="ad-points">{points.map((p) => <li key={p}>{p}</li>)}</ul></div>
-        <div className="c6 ad-form"><h2 className="t3" style={{ marginBottom: 20 }}>Tell us how to reach you</h2><LeadForm source={source} industry={industry} short={Boolean(industry)} thanks button="Ask for a call" /></div>
+        <div className="c6 ad-form"><h2 className="t3" style={{ marginBottom: 20 }}>Tell us how to reach you</h2><BookingQuestions source={source} industry={industry} short={Boolean(industry)} compact thanks button="Ask for a call" /><p className="small" style={{ marginTop: 28 }}>We use your answers to reply to you and for nothing else.</p></div>
       </div></section>
       <section className="band"><div className="wrap grid12" style={{ rowGap: 28 }}>
         <div className="c8"><WorkShot id={industry ?? "electrical"} /></div>

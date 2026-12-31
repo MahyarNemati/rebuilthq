@@ -1,0 +1,41 @@
+/* On a phone the sketch sits between the links and the colours, so it is in view while they choose. */
+.grid { display: flex; flex-direction: column; gap: 36px; padding-block: 0 clamp(56px, 7vw, 104px); }
+.form { display: contents; }
+.part { display: grid; gap: 14px; }
+.part h2 + p { margin-top: 4px; }
+.after { order: 1; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.theme { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px 8px 10px; border-radius: 16px; background: var(--btn2-bg); font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: left; cursor: pointer; transition: background-color 0.175s; }
+.theme > span { display: flex; flex: none; width: 48px; height: 40px; border-radius: 10px; overflow: hidden; }
+.theme i { flex: 1; } .theme i:first-child { flex: 2; }
+.feels { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { justify-self: start; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--btn2-bg); font-weight: 600; font-size: 1.0625rem; cursor: pointer; transition: background-color 0.175s; }
+.chip:hover, .theme:hover { background: var(--btn2-hover); }
+.chip[aria-pressed="true"], .theme[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.add { min-height: 60px; }
+.add p { display: flex; align-items: center; gap: 12px; min-height: 60px; font-weight: 600; font-size: 1.19rem; line-height: 1.3; }
+
+.sketch { container-type: inline-size; display: flex; flex-direction: column; min-height: 300px; border-radius: var(--r-l); overflow: hidden; background: var(--bg); color: var(--fg); box-shadow: 0 40px 80px -40px rgba(6, 13, 35, 0.8); transition: background-color 0.55s, color 0.55s; }
+.sketchTop, .sketchFoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; }
+.sketchTop strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 1.25rem; line-height: 1.2; }
+.sketchTop span { flex: none; padding: 10px 16px; border-radius: var(--r); background: var(--fg); color: var(--bg); font-weight: 600; font-size: 1rem; line-height: 1.3; transition: background-color 0.55s, color 0.55s, border-radius 0.4s; }
+.sketchBody { flex: 1; padding: 20px 26px 26px; }
+.sketchBody p { font-size: clamp(2.4rem, 12cqw, 5.1rem); text-wrap: balance; }
+.sketchBody div { display: none; margin-top: 30px; font-size: 1.25rem; line-height: 1.25; }
+.sketchBody div span { display: block; padding: 13px 0; border-top: 1px solid currentColor; }
+.sketchFoot { flex-wrap: wrap; gap: 14px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 1.125rem; line-height: 1.3; transition: background-color 0.55s, color 0.55s; }
+.sketchFoot span:last-child { padding: 13px 20px; border-radius: var(--r); background: var(--pop); color: var(--on); transition: background-color 0.55s, color 0.55s, border-radius 0.4s; }
+.note { margin-top: 16px; font-size: 1rem; line-height: 1.5; }
+
+.talk { display: grid; gap: 18px; margin-top: 30px; }
+.talk li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; line-height: 1.45; }
+.talk b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--theme); color: #fff; font-weight: 650; }
+.talk strong { display: block; font-weight: 650; font-size: 1.25rem; letter-spacing: -0.012em; }
+
+@media (min-width: 900px) {
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px clamp(28px, 5vw, 80px); align-items: start; }
+  .form { display: grid; gap: 36px; }
+  .side { position: sticky; top: 104px; }
+  .sketch { min-height: 560px; }
+  .sketchBody div { display: block; }
+}

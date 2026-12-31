@@ -1,9 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { readAttribution, trackConversion } from "@/lib/attribution";
-import { INDUSTRIES } from "@/lib/industries";
-import { LeadForm } from "./LeadForm";
+import { briefLines, useBrief } from "@/lib/brief";
+import { useTrade } from "@/lib/market";
+import { useInView } from "@/lib/still";
+import { BookingQuestions } from "./BookingQuestions";
+import { Chevron } from "./Icons";
+import { CALL_QUESTIONS, Questions, type Answers, type Problem, type Question } from "./Questions";
 
 type Booked = { id: string; start: string; ics: string; emailed: boolean };
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -11,16 +15,23 @@ const keyOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.
 const fromKey = (k: string) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
 const longDay = (d: Date) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEK = 5; // open days shown at once
 
-export function Calendar({ industry, business }: { industry: string; business: string }) {
+// The booking card. A day and a time first, then one short question at a time, all in the same place.
+// When the calendar can't be reached the same card asks how to reach them instead. `source` says which page it was on.
+export function Calendar({ source, ready = true }: { source: string; ready?: boolean }) {
+  const { key, typed, byHand, industry } = useTrade();
+  const brief = useBrief();
   const [slots, setSlots] = useState<string[] | null>(null);
-  const [down, setDown] = useState(false);
-  const [picked, setPicked] = useState<{ day: string; slot: string }>({ day: "", slot: "" });
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<{ code: string; text: string } | null>(null);
+  const [down, setDown] = useState(!ready);
+  const [week, setWeek] = useState(0);
+  const [picked, setPicked] = useState({ day: "", slot: "" });
+  const [asking, setAsking] = useState<Question[] | null>(null); // the questions still open when they continued
+  const [onTimes, setOnTimes] = useState(true);
+  const [note, setNote] = useState("");
   const [booked, setBooked] = useState<Booked | null>(null);
-  const done = useRef<HTMLHeadingElement>(null);
+  const card = useRef<HTMLDivElement>(null), done = useRef<HTMLHeadingElement>(null);
+  const near = useInView(card, 0, true);
 
   const load = useCallback(async () => {
     try {
@@ -29,7 +40,7 @@ export function Calendar({ industry, business }: { industry: string; business: s
       setSlots(((await res.json()) as { slots: string[] }).slots);
     } catch { setDown(true); }
   }, []);
-  useEffect(() => { void Promise.resolve().then(load); }, [load]);
+  useEffect(() => { if (near && ready) void Promise.resolve().then(load); }, [near, ready, load]);
   useEffect(() => { if (booked) done.current?.focus(); }, [booked]);
 
   // Days are grouped in the visitor's own timezone.
@@ -39,40 +50,39 @@ export function Calendar({ industry, business }: { industry: string; business: s
     return map;
   }, [slots]);
 
-  const weeks = useMemo(() => {
-    const keys = [...days.keys()];
-    if (!keys.length) return [];
-    const cur = fromKey(keys[0]);
-    cur.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
-    const last = fromKey(keys[keys.length - 1]);
-    const rows: Date[][] = [];
-    while (cur <= last) rows.push(Array.from({ length: 7 }, () => { const d = new Date(cur); cur.setDate(cur.getDate() + 1); return d; }));
-    return rows;
-  }, [days]);
-
-  const day = days.has(picked.day) ? picked.day : days.keys().next().value ?? "";
+  const all = [...days.keys()], weeks = Math.ceil(all.length / WEEK), at = Math.min(week, Math.max(0, weeks - 1));
+  const shown = all.slice(at * WEEK, at * WEEK + WEEK);
+  const day = shown.includes(picked.day) ? picked.day : shown[0] ?? "";
   const times = days.get(day) ?? [];
   const slot = times.includes(picked.slot) ? picked.slot : "";
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    if (!slot) return setError({ code: "slot", text: "Pick a time first." });
-    setBusy(true); setError(null);
+  const known: Answers = { business: typed, industry: byHand ? key : "" };
+  const notes = briefLines(brief, "they").join("\n");
+  const bring = [...(byHand || typed ? [byHand ? `${industry.name}${typed ? `, ${typed}` : ""}` : typed] : []), ...briefLines(brief, "you")];
+
+  function next() {
+    setAsking((a) => a ?? CALL_QUESTIONS.filter((q) => !(q.name === "business" && typed) && !(q.name === "industry" && byHand)));
+    setNote(""); setOnTimes(false);
+  }
+
+  async function send(a: Answers): Promise<Problem | null> {
+    if (!slot) { setOnTimes(true); return { field: "", text: "Pick a time first." }; }
     try {
       const res = await fetch("/api/bookings", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), start: slot, timezone: zone, attribution: readAttribution() }),
+        body: JSON.stringify({ ...a, notes: [a.notes, notes].filter(Boolean).join("\n\n").slice(0, 2000), start: slot, timezone: zone, attribution: readAttribution() }),
       });
       const data = await res.json();
-      if (res.ok) { trackConversion(); setBooked(data); return; }
-      setError({ code: data.code, text: data.error });
-      if (data.code === "slot_taken") { setPicked({ day, slot: "" }); await load(); }
-      else (form.elements.namedItem(data.code) as HTMLElement | null)?.focus?.();
+      if (res.ok) { trackConversion(); setBooked(data); return null; }
+      if (data.code === "slot_taken") {
+        setPicked({ day, slot: "" }); setNote(data.error); setOnTimes(true); await load();
+        return { field: "", text: "" }; // the times view says it, so the questions stay clean for the next try
+      }
+      return { field: data.code, text: data.error };
     } catch {
-      setError({ code: "", text: "The booking did not go through. See if you're online, then try again." });
-    } finally { setBusy(false); }
+      return { field: "", text: "The booking did not go through. See if you're online, then try again." };
+    }
   }
 
   function saveInvite() {
@@ -83,71 +93,74 @@ export function Calendar({ industry, business }: { industry: string; business: s
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
 
+  const packed = bring.length > 0 && (
+    <div className="book-bring"><strong>What we&apos;ll have in front of us</strong>{bring.map((x) => <p key={x}>{x}</p>)}</div>
+  );
+
   if (down || (slots && !slots.length))
     return (
-      <div className="grid12 cal">
-        <div className="c5 stack"><h2 className="t2">{down ? "The calendar isn't answering right now." : "Every time in the next month is taken."}</h2><p className="copy">Leave your number or email instead and we&apos;ll find a time together.</p></div>
-        <div className="c7"><LeadForm source="Booking page, no calendar" industry={industry} business={business} /></div>
+      <div className="bookcard on-white stack" ref={card}>
+        <div>
+          <h3>{slots ? "Every time in the next month is taken" : "Tell us how to reach you"}</h3>
+          <p className="soft">We&apos;ll answer by the next business day with a time for your call.</p>
+        </div>
+        <BookingQuestions source={source} industry={known.industry} business={known.business} notes={notes} compact />
+        {packed}
       </div>
     );
 
   if (booked)
     return (
-      <div className="booked">
-        <h2 className="t2" ref={done} tabIndex={-1}>You&apos;re booked for {longDay(new Date(booked.start))} at {time(booked.start)}.</h2>
+      <div className="bookcard on-white ask-done" ref={card}>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" pathLength="1" /><path d="M20 33l8.5 8.5L45 25" pathLength="1" /></svg>
+        <h3 ref={done} tabIndex={-1} style={{ fontSize: "1.75rem" }}>You&apos;re booked for {longDay(new Date(booked.start))} at {time(booked.start)}.</h3>
         <p className="lead">We&apos;ll call the number you gave us. {booked.emailed ? "A confirmation is on its way to your email." : "Save it to your calendar now, because we don't send a confirmation email."}</p>
-        <div className="row"><button className="btn" onClick={saveInvite}>Add to my calendar</button><a className="link" href={`/book/cancel?id=${booked.id}`}>Cancel this call</a></div>
+        <div className="row"><button type="button" className="btn" onClick={saveInvite}>Add to my calendar</button><a className="link" href={`/book/cancel?id=${booked.id}`}>Cancel this call</a></div>
       </div>
     );
 
   return (
-    <div className="grid12 cal">
-      <div className="c7 stack">
-        <h2 className="t3" id="cal-title">Pick a day</h2>
-        {!slots ? <p className="copy" role="status">Loading open times</p> : (
-          <table className="cal-table" aria-labelledby="cal-title">
-            <thead><tr>{WEEK.map((w) => <th key={w} scope="col">{w}</th>)}</tr></thead>
-            <tbody>
-              {weeks.map((w, wi) => (
-                <tr key={wi}>
-                  {w.map((d, di) => {
-                    const k = keyOf(d), month = d.getDate() === 1 || (wi === 0 && di === 0) ? d.toLocaleDateString("en-US", { month: "short" }) : "";
-                    const inner = <>{month && <small>{month}</small>}{d.getDate()}</>;
-                    return <td key={k}>{days.has(k)
-                      ? <button type="button" className="cal-day" aria-pressed={k === day} aria-label={longDay(d)} onClick={() => setPicked({ day: k, slot: "" })}>{inner}</button>
-                      : <span className="cal-day">{inner}</span>}</td>;
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        <p className="small">Shaded days are open. Times are shown in your timezone{slots && zone ? `, ${zone.split("/").pop()!.replace(/_/g, " ")}` : ""}.</p>
-      </div>
-
-      <div className="c5 stack">
-        {slots && (
+    <div className="bookcard on-white" ref={card}>
+      <div hidden={!onTimes}>
+        <div className="book-top">
+          <h3>Pick a time for your call</h3>
+          <div className="book-week">
+            <button type="button" className="btn btn-line btn-round" aria-label="Earlier days" disabled={at === 0} onClick={() => setWeek(at - 1)}><Chevron back /></button>
+            <button type="button" className="btn btn-line btn-round" aria-label="Later days" disabled={at >= weeks - 1} onClick={() => setWeek(at + 1)}><Chevron /></button>
+          </div>
+        </div>
+        {!slots ? (
+          <div className="book-wait" role="status" aria-label="Loading open times">
+            <div className="book-days" aria-hidden="true">{Array.from({ length: WEEK }, (_, i) => <span key={i} className="book-slot" />)}</div>
+            <div className="book-times" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} className="book-slot" />)}</div>
+          </div>
+        ) : (
           <>
-            <h2 className="t3">{longDay(fromKey(day))}</h2>
-            <div className="times" role="group" aria-label="Open times">
-              {times.map((t) => <button key={t} type="button" aria-pressed={t === slot} onClick={() => { setPicked({ day, slot: t }); setError(null); }}>{time(t)}</button>)}
+            <div className="book-days" role="group" aria-label="Day">
+              {shown.map((k) => {
+                const d = fromKey(k);
+                return <button key={k} type="button" className="book-slot" aria-pressed={k === day} aria-label={longDay(d)} onClick={() => setPicked({ day: k, slot: "" })}><small>{d.toLocaleDateString("en-US", { weekday: "short" })}</small><b>{d.getDate()}</b></button>;
+              })}
             </div>
-            <form className="form" onSubmit={submit} noValidate>
-              <label className="field"><span>Your name</span><input className="input" name="name" autoComplete="name" maxLength={120} aria-invalid={error?.code === "name" || undefined} /></label>
-              <label className="field"><span>Phone number we should call</span><input className="input" name="phone" type="tel" autoComplete="tel" maxLength={40} aria-invalid={error?.code === "phone" || undefined} /></label>
-              <label className="field"><span>Email</span><input className="input" name="email" type="email" autoComplete="email" maxLength={254} aria-invalid={error?.code === "email" || undefined} /></label>
-              <label className="field"><span>Business name</span><input className="input" name="business" autoComplete="organization" maxLength={160} defaultValue={business} /></label>
-              <label className="field"><span>What you do</span>
-                <select className="input" name="industry" defaultValue={industry}><option value="">Choose one</option>{INDUSTRIES.map((i) => <option key={i.key} value={i.key}>{i.name}</option>)}<option value="other">Something else</option></select>
-              </label>
-              <label className="field"><span>Anything we should know first? (optional)</span><textarea className="input" name="notes" maxLength={2000} /></label>
-              <div className="trap" aria-hidden="true"><label>Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label></div>
-              {error && <p className="alert" role="alert">{error.text}</p>}
-              <button className="btn" disabled={busy}>{busy ? "Booking" : slot ? `Book ${time(slot)}` : "Pick a time to book"}</button>
-            </form>
+            <div className="book-times" role="group" aria-label={`Open times on ${longDay(fromKey(day))}`}>
+              {times.map((t) => <button key={t} type="button" className="book-slot" aria-pressed={t === slot} onClick={() => { setPicked({ day, slot: t }); setNote(""); }}>{time(t)}</button>)}
+            </div>
           </>
         )}
+        <div aria-live="polite">{note && <p className="alert" style={{ marginTop: 12 }}>{note}</p>}</div>
+        <p className="small" style={{ marginTop: 14 }}>{slots ? `${longDay(fromKey(day))}. Shown in your timezone${zone ? `, ${zone.split("/").pop()!.replace(/_/g, " ")}` : ""}.` : "Thirty minutes on the phone, free."}</p>
+        <button type="button" className="btn btn-full" style={{ marginTop: 16 }} disabled={!slot} onClick={next}>{slot ? `Continue with ${time(slot)}` : "Choose a time"}</button>
       </div>
+      {asking && (
+        <div className="stack book-in" hidden={onTimes}>
+          <div className="book-top">
+            <p className="soft" style={{ lineHeight: 1.35 }}>{slot && `${longDay(new Date(slot))} at ${time(slot)}`}</p>
+            <button type="button" className="btn btn-line btn-small" onClick={() => setOnTimes(true)}>Change time</button>
+          </div>
+          <Questions questions={asking} start={known} button="Book this call" busyButton="Booking" compact send={send} />
+          {packed}
+        </div>
+      )}
     </div>
   );
 }

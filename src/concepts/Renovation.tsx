@@ -2,7 +2,7 @@
 
 import { Familjen_Grotesk } from "next/font/google";
 import { useId, useState } from "react";
-import { Head, money, useJump, type ConceptProps } from "./shared";
+import { Head, Reach, money, useJump, type ConceptProps } from "./shared";
 import s from "./Renovation.module.css";
 
 const font = Familjen_Grotesk({ subsets: ["latin"], display: "swap", preload: false });
@@ -174,7 +174,7 @@ export default function Renovation({ name, full }: ConceptProps) {
             <p className={s.range}>{money(low)} <span>to</span> {money(high)}</p>
             {sent
               ? <p className={s.note}>The renovator would now have your drawing and this range. This is a demo, so nothing was sent.</p>
-              : <button className={s.solid} onClick={() => setSent(true)}>Send this kitchen to {name.length > 22 ? "us" : name}</button>}
+              : <Reach className={s.solid} button={`Send this kitchen to ${name.length > 22 ? "us" : name}`} onSend={() => setSent(true)} />}
           </div>
         </div>
 

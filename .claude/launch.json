@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "rebuilth", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "3107"], "port": 3107 },
+    { "name": "rebuilth-dev", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "-p", "3108"], "port": 3108 }
+  ]
+}

@@ -13,7 +13,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<Re
   return (
     <>
       <PageHero title="Free website audit" lead="About thirty checks on your homepage, chosen for your industry. A high score is hard to get on purpose." />
-      <section className="wrap" style={{ paddingBottom: 128 }}><AuditTool key={`${url}${industry}`} startUrl={url} startIndustry={industry} /></section>
+      <section className="wrap" style={{ paddingBottom: 96 }}><AuditTool key={`${url}${industry}`} startUrl={url} preset={industry} /></section>
       <JsonLd data={[crumbsLd(["Free audit", "/audit"])]} />
     </>
   );
