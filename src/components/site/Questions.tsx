@@ -3,6 +3,10 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { INDUSTRIES } from "@/lib/industries";
+import { Choice } from "./Choice";
+import { Down } from "./Icons";
+
+const TRADES = [...INDUSTRIES.map((i) => ({ value: i.key as string, label: i.name })), { value: "other", label: "Something else" }];
 
 export type Answers = Record<string, string>;
 export type Problem = { field: string; text: string };
@@ -140,9 +144,7 @@ export function Questions({ questions: all, start = {}, button, busyButton, comp
           <label className="ask-title" htmlFor={shared.id}>{ask}</label>
           <div className="ask-answer">
             {q.type === "select" ? (
-              <select {...shared} onChange={change} disabled={busy}>
-                <option value="">Choose one</option>{INDUSTRIES.map((i) => <option key={i.key} value={i.key}>{i.name}</option>)}<option value="other">Something else</option>
-              </select>
+              <Choice {...shared} title={ask} options={TRADES} choose={(to) => change({ target: { value: to } })} disabled={busy}>{TRADES.find((t) => t.value === value)?.label ?? "Choose one"}<Down /></Choice>
             ) : q.type === "textarea" ? (
               <textarea {...shared} onChange={change} maxLength={q.max} disabled={busy} />
             ) : (

@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { INDUSTRIES } from "@/lib/industries";
+import { Choice } from "./Choice";
+import { Down } from "./Icons";
 
 type Check = { id: string; group: string; label: string; why: string; pass: boolean };
 type Result = { host: string; score: number; loadSeconds: number; platform: string; checks: Check[] };
 
+const TRADES = [...INDUSTRIES.map((i) => ({ value: i.key as string, label: i.name })), { value: "other", label: "Another industry" }];
 const GROUPS: [string, string][] = [
   ["search", "Being found on Google"], ["clients", "Turning visitors into calls"], ["speed", "Speed and phones"], ["trust", "Looking trustworthy"], ["ai", "Being quoted by AI assistants"],
 ];
@@ -60,9 +63,9 @@ export function AuditTool({ startUrl = "", industry: fixed = "", preset = "other
       <form className="audit-form" action="/audit" onSubmit={submit}>
         <input className="input" name="url" required maxLength={300} aria-label="Your website address" placeholder="yourbusiness.com" value={url} onChange={(e) => setUrl(e.target.value)} autoComplete="url" autoCapitalize="none" spellCheck={false} inputMode="url" />
         {fixed ? <input type="hidden" name="industry" value={fixed} /> : (
-          <select className="input" name="industry" aria-label="Your industry" value={industry} onChange={(e) => setPicked(e.target.value)}>
-            {INDUSTRIES.map((i) => <option key={i.key} value={i.key}>{i.name}</option>)}<option value="other">Another industry</option>
-          </select>
+          <Choice className="input" name="industry" title="Your industry" aria-label="Your industry" options={TRADES} value={industry} choose={setPicked}>
+            {TRADES.find((t) => t.value === industry)?.label}<Down />
+          </Choice>
         )}
         <button className="btn" disabled={busy}>{busy ? "Reading your site" : "Check my website"}</button>
       </form>

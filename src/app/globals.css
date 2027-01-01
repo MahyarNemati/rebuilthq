@@ -132,17 +132,15 @@ body {
 .seg-wide button { padding: 0 4px; }
 
 /* A menu that looks like a second button. */
-.pick { position: relative; display: inline-flex; max-width: 100%; }
-.pick select { appearance: none; width: 100%; min-height: 52px; max-width: 100%; padding: 0 48px 0 22px; border-radius: 999px; background: var(--btn2-bg, var(--tint)); color: var(--btn2-fg, var(--ink)); font-weight: 600; font-size: 1.0625rem; cursor: pointer; transition: background-color 0.175s; }
-.pick select:hover { background: var(--btn2-hover, #cbd6fa); }
-.pick option { background: #fff; color: var(--ink); }
-.pick svg { position: absolute; right: 19px; top: 50%; margin-top: -5px; pointer-events: none; }
+.pick { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 210px; min-height: 52px; max-width: 100%; padding: 0 19px 0 22px; border-radius: 999px; background: var(--btn2-bg, var(--tint)); color: var(--btn2-fg, var(--ink)); font-weight: 600; font-size: 1.0625rem; cursor: pointer; transition: background-color 0.175s; }
+.pick:hover { background: var(--btn2-hover, #cbd6fa); }
+.pick svg, button.input svg { flex: none; transition: transform 0.22s var(--ease); }
+.pick[aria-expanded="true"] svg, button.input[aria-expanded="true"] svg { transform: rotate(180deg); }
 .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: var(--c-pop); transition: color 0.15s; }
 .link:hover { color: var(--c-pop); }
 
 .field { display: block; }
 .field > span, .legend { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 7px; }
-.field > .pick { display: inline-flex; margin: 0; font-size: inherit; }
 .input {
   width: 100%; min-height: 52px; padding: 12px 16px; background: #fff; color: var(--ink);
   border: 1.5px solid var(--edge); border-radius: var(--r-s); font-size: 1.0625rem; font-weight: 500; line-height: 1.4; appearance: none;
